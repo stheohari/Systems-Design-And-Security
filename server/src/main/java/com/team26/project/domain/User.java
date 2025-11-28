@@ -1,5 +1,9 @@
 package com.team26.project.domain;
+import com.team26.project.enums.UserRoles;
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -15,6 +19,10 @@ public class User {
     private String email;
     private String password;
     private String name;
+
+    @Enumerated(EnumType.STRING)
+    private UserRoles role;
+
     //getters and setters
     public Long getUserId(){
         return userId;
@@ -40,5 +48,11 @@ public class User {
     public void setName(String name){
         this.name = name;
     }
-
+    public UserRoles getRole() {
+        return role;
+    }
+    public void setRole(UserRoles role) {
+        this.role = role;
+    }
+    
 }

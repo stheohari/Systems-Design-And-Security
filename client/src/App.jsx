@@ -13,6 +13,7 @@ const App = () => {
 	const [user, setUser] = useState({});
 	const [errorMessage, setErrorMessage] = useState("");
 
+	// handles unknown errors from api requests
 	const errorHandler = (error) => {
 		console.dir(error)
 		setErrorMessage(error.response.data.message ?? "An unknown error occurred")
@@ -21,7 +22,8 @@ const App = () => {
 		}
 	};
 
-	const BASE_URL = "http://localhost:4242";
+	// api url base for requests
+	const BASE_URL = "http://localhost:8080";
 
 	const authorisedRequest = (url, method, data = {}) => axios({
 		method,
@@ -32,6 +34,7 @@ const App = () => {
 		}
 	}).catch(errorHandler);
 
+	// handles storing login data once api works
 	const loginHandler = ({ data }) => {
 		setToken(data.token);
 		setUser(data.user);
@@ -46,6 +49,7 @@ const App = () => {
 		setUser(JSON.parse(localStorage.getItem("user") ?? "{}"));
 	}, []);
 
+	// axios based auth handler
 	const client = {
 		getModules: (id) => authorisedRequest(`/modules/${id}`, "GET"),
 		signup: (data) => axios({
@@ -67,6 +71,7 @@ const App = () => {
 		setErrorMessage("");
 	}, [location.pathname]);
 
+	// Function to log user out
 	const logout = () => {
 		setToken("");
 		setUser({});
@@ -82,6 +87,7 @@ const App = () => {
 					{errorMessage}
 				</Alert>
 			)}
+			{/* Customised styles go here */}
 			<style type="text/css">
 				{`	
 					.btn-flat {
@@ -109,9 +115,18 @@ const App = () => {
 					.content {
 						margin-top: 10vh;
 					}
+					
+					.module-card {
+						background-color: #6E29A9;
+						border-radius: 25px;
+						display: flex;
 				`}
 			</style>
+
+			{/* Header Bar across all pages */}
 			<Navbar variant={"custom"}>Assessment Progress Tracker</Navbar>
+
+			{/* Checks whether to use authenticated routes or not */}
 			{token === ""
 				? <UnauthedRoutes client={client}/>
 				: <AuthedRoutes user={user} client={client} logout={logout}/>

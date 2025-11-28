@@ -37,7 +37,7 @@ const LoginForm = ({ client }) => {
                 <Form.Label column={true}>Username</Form.Label>
                 <Form.Control ref={usernameRef} type="text" placeholder="Enter your username" />
             </Form.Group>
-            <Form.Group controlId="password">
+            <Form.Group controlId="password" aria-autocomplete={"inline"}>
                 <Form.Label column={true}>Password</Form.Label>
                 <Form.Control ref={passwordRef} type="password" placeholder="Enter your password" />
             </Form.Group>

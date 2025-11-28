@@ -1,26 +1,33 @@
 package com.team26.project.domain;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.team26.project.dto.UserDTO;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "users")
 public class User {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long userId;
+    private Long id;
     private String email;
     private String password;
     private String name;
+    @Column(nullable = false)
+    private String roles;
+
+    public User(String name, String password, String roles) {
+        this.name = name;
+        this.password = password;
+        this.roles = "ROLE_USER";
+    }
+
+    public User() {}
+
     //getters and setters
     public Long getUserId(){
-        return userId;
+        return id;
     }
     public void setUserId(Long userId){
-        this.userId = userId;
+        this.id = userId;
     }
     public String getEmail(){
         return email;
@@ -41,4 +48,14 @@ public class User {
         this.name = name;
     }
 
+    public UserDTO toDto() {
+        UserDTO dto = new UserDTO();
+        dto.setId(this.id);
+        dto.setUsername(this.name);
+        return dto;
+    }
+
+    public String getRoles() {
+        return roles;
+    }
 }

@@ -1,5 +1,6 @@
 package com.team26.project.domain;
 
+import com.team26.project.dto.ModuleDTO;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -14,30 +15,30 @@ public class Module {
     private String moduleTitle;
     @ManyToOne
     @JoinColumn(name = "module_lead_id")
-    private User moduleLead;
+    private User lead;
 
     @ManyToOne 
     @JoinColumn(name = "moderator_id")
     private User moderator;
 
     //getters and setters
-    public String getModuleCode() {
+    public String getCode() {
         return moduleCode;
     }
-    public void setModuleCode(String moduleCode) {
+    public void setCode(String moduleCode) {
         this.moduleCode = moduleCode;
     }
-    public String getModuleTitle() {
+    public String getTitle() {
         return moduleTitle;
     }
-    public void setModuleTitle(String moduleTitle) {
+    public void setTitle(String moduleTitle) {
         this.moduleTitle = moduleTitle;
     }
-    public User getModuleLead() {
-        return moduleLead;
+    public User getLead() {
+        return lead;
     }
-    public void setModuleLead(User moduleLead) {
-        this.moduleLead = moduleLead;
+    public void setLead(User moduleLead) {
+        this.lead = moduleLead;
     }
     public User getModerator() {
         return moderator;
@@ -45,5 +46,13 @@ public class Module {
     public void setModerator(User moderator) {
         this.moderator = moderator;
     }
-    
+
+
+    public ModuleDTO toDto() {
+        ModuleDTO dto = new ModuleDTO();
+        dto.setCode(this.moduleCode);
+        dto.setTitle(this.moduleTitle);
+        dto.setLeadId(this.lead.getUserId());
+        return dto;
+    }
 }

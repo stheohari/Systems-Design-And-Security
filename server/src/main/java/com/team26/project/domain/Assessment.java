@@ -9,12 +9,12 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 @Entity
-@Table(name = "assesments")
-public class Assesment {
+@Table(name = "assessments")
+public class Assessment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long assesmentId;
+    private Long assessmentId;
 
     @ManyToOne
     @JoinColumn(name = "module_code")
@@ -37,11 +37,11 @@ public class Assesment {
     private LocalDate date;
 
     //getters and setters
-    public Long getAssesmentId() {
-        return assesmentId;
+    public Long getAssessmentId() {
+        return assessmentId;
     }
-    public void setAssesmentId(Long assesmentId) {
-        this.assesmentId = assesmentId;
+    public void setAssessmentId(Long assesmentId) {
+        this.assessmentId = assesmentId;
     }
     public Module getModule() {
         return module;

@@ -10,7 +10,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "assesment_states")
+@Table(name = "assessment_states")
 
 public class AssesmentState {
 
@@ -21,8 +21,8 @@ public class AssesmentState {
     private String stateType;
 
     @ManyToOne
-    @JoinColumn(name = "assesment_id")
-    private Assesment assesment;
+    @JoinColumn(name = "assessment_id")
+    private Assessment assessment;
 
     @ManyToOne
     @JoinColumn(name = "progressing_by_user_id")
@@ -47,11 +47,11 @@ public class AssesmentState {
     public void setStateType(String stateType) {
         this.stateType = stateType;
     }
-    public Assesment getAssesment() {
-        return assesment;
+    public Assessment getAssesment() {
+        return assessment;
     }
-    public void setAssesment(Assesment assesment) {
-        this.assesment = assesment;
+    public void setAssesment(Assessment assessment) {
+        this.assessment = assessment;
     }
     public User getProgressingByUser() {
         return progressingByUser;

@@ -11,8 +11,8 @@ const UnauthedRoutes = ({ client }) => {
 
     return (
         <Routes>
-            {/*<Route path="/" element={<LoginForm client={client} />} />*/}
-            <Route path={"/"} element={<Home/>}/>
+            <Route path="/" element={<LoginForm client={client} />} />
+            {/*<Route path={"/"} element={<Home/>}/>*/}
             <Route path="signup" element={<RegisterForm client={client}/>}/>
             <Route path="*" element={<NotFound/>} />
         </Routes>

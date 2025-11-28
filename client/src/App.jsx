@@ -82,11 +82,6 @@ const App = () => {
 
 	return (
 		<Container>
-			{errorMessage !== "" && (
-				<Alert className="mt-2" variant="danger">
-					{errorMessage}
-				</Alert>
-			)}
 			{/* Customised styles go here */}
 			<style type="text/css">
 				{`	
@@ -125,6 +120,12 @@ const App = () => {
 
 			{/* Header Bar across all pages */}
 			<Navbar variant={"custom"}>Assessment Progress Tracker</Navbar>
+
+			{errorMessage !== "" && (
+				<Alert className="content" variant="danger">
+					{errorMessage}
+				</Alert>
+			)}
 
 			{/* Checks whether to use authenticated routes or not */}
 			{token === ""

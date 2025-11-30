@@ -1,5 +1,5 @@
 package com.team26.project.domain;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,9 +16,7 @@ public class AssesmentState {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long progressId;
-    private LocalDate date;
-    private String stateType;
+    private Long stateId;
 
     @ManyToOne
     @JoinColumn(name = "assesment_id")
@@ -28,24 +26,27 @@ public class AssesmentState {
     @JoinColumn(name = "progressing_by_user_id")
     private User progressingByUser;
 
+    private String state;
+    private LocalDateTime timestamp;
+
     //getters and setters
-    public Long getProgressId() {
-        return progressId;
+    public Long getStateIdId() {
+        return stateId;
     }
-    public void setProgressId(Long progressId) {
-        this.progressId = progressId;
+    public void setStateId(Long stateId) {
+        this.stateId = stateId;
     }
-    public LocalDate getDate() {
-        return date;
+    public String getState() {
+        return state;
     }
-    public void setDate(LocalDate date) {
-        this.date = date;
+    public void setState(String state) {
+        this.state = state;
     }
-    public String getStateType() {
-        return stateType;
+    public LocalDateTime getTimestamp() {
+        return timestamp;
     }
-    public void setStateType(String stateType) {
-        this.stateType = stateType;
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
     }
     public Assesment getAssesment() {
         return assesment;

@@ -31,7 +31,10 @@ public class Assesment {
     @JoinColumn(name = "checker_id")
     private User checker;
 
-    private Integer currentState;
+    @ManyToOne
+    @JoinColumn(name = "currentState")   // FK column in Assessments table
+    private AssesmentState currentState;
+    
     private boolean teamMarked;
     private boolean autograded;
     private LocalDate date;
@@ -73,12 +76,11 @@ public class Assesment {
     public void setChecker(User checker) {
         this.checker = checker;
     }
-    public Integer getCurrentState() {
+    public AssesmentState getCurrentState() {
         return currentState;
     }
-    public void setCurrentState(Integer currentState) {
-        this.currentState = currentState;
-    }
+    
+    
     public boolean isTeamMarked() {
         return teamMarked;
     }

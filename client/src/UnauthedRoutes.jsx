@@ -5,15 +5,19 @@ import LoginForm from "./LoginForm.jsx";
 import RegisterForm from "./RegisterForm.jsx";
 import NotFound from "./NotFound.jsx";
 import Home from "./Home.jsx";
+import ModuleView from "./ModuleView.jsx";
 
-// Routes which can be accessed without authentication - have added home view for testing as api not working yet
+// Routes which can be accessed without authentication
 const UnauthedRoutes = ({ client }) => {
 
     return (
         <Routes>
-            <Route path="/" element={<LoginForm client={client} />} />
-            {/*<Route path={"/"} element={<Home/>}/>*/}
-            <Route path="signup" element={<RegisterForm client={client}/>}/>
+            {/*<Route path="/" element={<LoginForm client={client} />} />*/}
+            {/* TODO:: MOVE NECESSARY ROUTES TO AUTHED ONCE API AUTH WORKING */}
+            <Route path={"/"} element={<Home />}/>
+            <Route path={"module/:code"} element={<ModuleView />} />
+
+            <Route path={"signup"} element={<RegisterForm client={client}/>}/>
             <Route path="*" element={<NotFound/>} />
         </Routes>
     );

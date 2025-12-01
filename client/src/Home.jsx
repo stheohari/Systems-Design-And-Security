@@ -1,18 +1,20 @@
 import ModuleCard from "./ModuleCard.jsx";
+import {useContext} from "react";
+import {ModuleContext} from "./contexts/ModuleContext.jsx";
 
 // component for home view
 const Home = () => {
 
-    const modules =
-        // user.modules ||
-        [];
+    const modules = useContext(ModuleContext);
 
     return (
         <div className={"content"}>
             <h1>Your Modules</h1>
-            {modules.map(function(module, index) {
-                return <ModuleCard key={index} module={module}/>
-            })}
+            <div style={{display: 'flex', flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap'}}>
+                {modules.map(function(module) {
+                    return <ModuleCard key={module.getCode()} code={module.getCode()}/>
+                })}
+            </div>
         </div>
     );
 }

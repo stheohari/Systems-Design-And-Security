@@ -18,8 +18,8 @@ public class Feedback {
     private Long feedbackId;
 
     @ManyToOne
-    @JoinColumn(name = "assesment_id")
-    private Assesment assesment;
+    @JoinColumn(name = "assessment_id")
+    private Assessment assessment;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
@@ -36,11 +36,11 @@ public class Feedback {
     public void setFeedbackId(Long feedbackId) {
         this.feedbackId = feedbackId;
     }
-    public Assesment getAssesment() {
-        return assesment;
+    public Assessment getAssessment() {
+        return assessment;
     }
-    public void setAssesment(Assesment assesment) {
-        this.assesment = assesment;
+    public void setAssessment(Assessment assessment) {
+        this.assessment = assessment;
     }
     public User getUser() {
         return user;

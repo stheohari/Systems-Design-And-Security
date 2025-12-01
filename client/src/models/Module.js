@@ -30,6 +30,22 @@ class Module {
         return this.moderator;
     }
 
+    setName(newName) {
+        this.name = newName;
+    }
+
+    setCode(newCode) {
+        this.key = newCode;
+    }
+
+    setModuleLeadId(newModuleLeadId) {
+        this.module_lead = newModuleLeadId;
+    }
+
+    setModeratorId(newModeratorId) {
+        this.moderator = newModeratorId;
+    }
+
 }
 
 export default Module;

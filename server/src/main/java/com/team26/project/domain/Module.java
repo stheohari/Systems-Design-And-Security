@@ -1,5 +1,6 @@
 package com.team26.project.domain;
 
+import com.team26.project.dto.ModuleDTO;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -45,5 +46,14 @@ public class Module {
     public void setModerator(User moderator) {
         this.moderator = moderator;
     }
-    
+
+    public ModuleDTO toDto() {
+        ModuleDTO moduleDTO = new ModuleDTO();
+        moduleDTO.setCode(this.moduleCode);
+        moduleDTO.setTitle(this.moduleTitle);
+        moduleDTO.setLeadId(this.moduleLead.getUserId());
+        moduleDTO.setModerator(this.moderator.getUserId());
+
+        return moduleDTO;
+    }
 }

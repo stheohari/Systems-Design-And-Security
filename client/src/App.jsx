@@ -7,8 +7,8 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 import AuthedRoutes from "./AuthedRoutes.jsx";
 import UnauthedRoutes from "./UnauthedRoutes.jsx";
-import {ModuleContext} from "./contexts/ModuleContext.jsx";
-import {UserContext} from "./contexts/UserContext.jsx";
+import { ModuleContext } from "./contexts/ModuleContext.jsx";
+import { UserContext } from "./contexts/UserContext.jsx";
 import Module from "./models/Module.js";
 
 const App = () => {
@@ -16,7 +16,7 @@ const App = () => {
 	const [token, setToken] = useState("");
 	const [user, setUser] = useState({});
 	const [errorMessage, setErrorMessage] = useState("");
-	const [modules, setModule] = useState(
+	const [modules, setModules] = useState(
 		// dummy modules for testing before api is functional
 		[
 			new Module ("CS101", "Introduction to Computer Science", "Dr. Smith", "Prof. Johnson"),
@@ -24,6 +24,7 @@ const App = () => {
 			new Module ("PH303", "Physics III", "Dr. Wilson", "Prof. Taylor"),
 			new Module ("EN404", "English Literature", "Dr. Moore", "Prof. Anderson")
 		]);
+	modules[0].setName(1);
 
 	// handles unknown errors from api requests
 	const errorHandler = (error) => {
@@ -52,7 +53,7 @@ const App = () => {
 		setUser(data.user);
 		setErrorMessage("");
 		if (user.modules) {
-			setModule(data.user.modules);
+			setModules(data.user.modules);
 		}
 		nav("/")
 		localStorage.setItem("token", data.token);

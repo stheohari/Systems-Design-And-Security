@@ -9,6 +9,7 @@ public class ModuleDTO {
     private String title;
 
     private Long leadId;
+    private Long moderatorId;
 
     public ModuleDTO() { // no arg constructor
     }
@@ -37,11 +38,19 @@ public class ModuleDTO {
         this.leadId = leadId;
     }
 
+    public Long getModeratorId() {
+        return moderatorId;
+    }
+
+    public void setModerator(Long userId) {
+        this.moderatorId = userId;
+    }
+
     public Module toEntity() {
         Module entity = new Module();
-        entity.setTitle(this.title);
+        entity.setModuleTitle(this.title);
         if (this.code != null) {
-            entity.setCode(this.code);
+            entity.setModuleCode(this.code);
         }
         return entity;
     }

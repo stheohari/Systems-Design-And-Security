@@ -9,25 +9,40 @@ const ModuleView = () => {
     // const user = useContext(UserContext)
     const module = useContext(ModuleContext).find(mod => mod.getCode() === code);
 
+    const updateModule = () => {
+        return () => {
+            const updatedTitle = document.getElementById("moduleTitle").value;
+            const updatedModuleLeadId = document.getElementById("moduleLeadId").value;
+            const updatedModerators = document.getElementById("moderators").value;
+            console.log("Updating module with values:", updatedTitle, updatedModuleLeadId, updatedModerators);
+
+            module.setName(updatedTitle);
+            module.setModuleLeadId(updatedModuleLeadId);
+            module.setModeratorId(updatedModerators);
+
+
+            alert("Module updated successfully!");
+        }
+    }
+
     // if (user.role === "module-lead" && module.getModuleLeadId() !== user.id) {
         return (
             <Form className={"content module-view"} style={{display: 'flex', flexDirection: 'column', justifyContent: 'space-between'}}>
                 <h2>Edit Module Details</h2>
                 <label htmlFor={"moduleTitle"}>Module Title:</label>
-                <Form.Control className={"ins"} type="text" id={"moduleTitle"} defaultValue={module.getName()} />
-
-                <label htmlFor={"moduleCode"}>Module Code:</label>
-                <Form.Control className={"ins"} type="text" id={"moduleCode"} defaultValue={module.getCode()} />
+                <input className={"ins"} type="text" id={"moduleTitle"} defaultValue={module.getName()} />
 
                 <label htmlFor={"moduleLeadId"}>Module Lead ID:</label>
-                <Form.Control className={"ins"} type="text" id={"moduleLeadId"} defaultValue={module.getModuleLeadId()} />
+                <input className={"ins"} type="text" id={"moduleLeadId"} defaultValue={module.getModuleLeadId()} />
 
                 <label htmlFor={"moderators"}>Module Moderator IDs(s):</label>
-                <Form.Control className={"ins"} as="textarea" id={"moderators"} defaultValue={module.getModeratorId()} rows={5} />
+                <textarea className={"ins"} id={"moderators"} defaultValue={module.getModeratorId()} rows={5} />
+
+                <Button variant={"flat"} type={"button"} onClick={updateModule()}>Save Changes</Button>
 
                 <Link to={"/"} style={{marginTop: "1rem", alignSelf: "center"}}>
-                    <Button variant={"flat"} type={"submit"}>Save Changes</Button>
-                </Link>
+                    <Button variant={"flat"} type={"button"}>Exit Module Edit</Button>
+                </ Link>
             </Form>
         );
     // } else {

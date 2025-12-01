@@ -9,12 +9,12 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 @Entity
-@Table(name = "assesments")
-public class Assesment {
+@Table(name = "assessments")
+public class Assessment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long assesmentId;
+    private Long assessmentId;
 
     @ManyToOne
     @JoinColumn(name = "module_code")
@@ -33,18 +33,18 @@ public class Assesment {
 
     @ManyToOne
     @JoinColumn(name = "currentState")   // FK column in Assessments table
-    private AssesmentState currentState;
+    private AssessmentState currentState;
     
     private boolean teamMarked;
     private boolean autograded;
     private LocalDate date;
 
     //getters and setters
-    public Long getAssesmentId() {
-        return assesmentId;
+    public Long getAssessmentId() {
+        return assessmentId;
     }
-    public void setAssesmentId(Long assesmentId) {
-        this.assesmentId = assesmentId;
+    public void setAssessmentId(Long assessmentId) {
+        this.assessmentId = assessmentId;
     }
     public Module getModule() {
         return module;
@@ -76,7 +76,7 @@ public class Assesment {
     public void setChecker(User checker) {
         this.checker = checker;
     }
-    public AssesmentState getCurrentState() {
+    public AssessmentState getCurrentState() {
         return currentState;
     }
     

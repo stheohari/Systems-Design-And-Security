@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { Alert, Container, Navbar, Button } from "react-bootstrap";
-import { useLocation, useNavigate } from "react-router-dom";
+import {Alert, Container, Navbar, Button, Image} from "react-bootstrap";
+import {Link, useLocation, useNavigate} from "react-router-dom";
 import axios from "axios";
 import 'bootstrap/dist/css/bootstrap.min.css';
 
@@ -104,6 +104,14 @@ const App = () => {
 			{/* Customised styles go here */}
 			<style type="text/css">
 				{`
+					h1, h2, h3, h4, h5, h6 {
+						font-family: "Source Serif", Georgia, serif; !important
+					}
+					
+					p, label, a, span, div {
+						font-family: "Source Sans", Helvetica, Arial, sans-serif; !important;
+					}
+					
 					.container {
 						font-family: font-family: "Merriweather Sans", Avenir, Helvetica, Arial, sans-serif; !important;
 					}	
@@ -112,6 +120,7 @@ const App = () => {
 						background-color: #6E29A9;
 						color: white;
 						max-width: fit-content;
+						outline: none;
 					}
 					
 					.btn-flat:hover {
@@ -137,7 +146,6 @@ const App = () => {
 						width: 100vw;
 						height: 8vh;
 						
-						padding-left: 2rem;
 						padding-right: 2rem;
 					}
 					
@@ -151,7 +159,7 @@ const App = () => {
 					.card {
 						background-color: white;
 						padding: 1rem;
-						margin-bottom: 1rem;
+						margin-bottom: 5vh;
 						border-radius: 25px;
 						border: 2px solid #6E29A9;
 					}
@@ -167,7 +175,13 @@ const App = () => {
 
 			{/* Header Bar across all pages */}
 			<Navbar variant={"custom"}>
-				<h2>Assessment Progress Tracker</h2>
+				<Link to={"https://sheffield.ac.uk"} target={"_blank"}>
+					<Image src={"/imgs/uni-logo-white.png"} alt={"University Logo"} height={50} style={{ marginLeft: "5vw", marginRight: "10vw" }}/>
+				</Link>
+
+				<Link to={"/"} style={{ textDecoration: "none", color: "white" }}>
+					<h2 style={{marginBottom: "0", marginTop: "0" }}>Assessment Progress Tracker</h2>
+				</Link>
 				{/*{user && user.role === "module-lead" && (*/}
 					<Button variant={"flat"} style={{ marginLeft: "auto" }} onClick={addModule} disabled={token === ""}>
 						Add Module

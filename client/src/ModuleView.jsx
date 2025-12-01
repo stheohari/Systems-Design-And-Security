@@ -26,7 +26,7 @@ const ModuleView = () => {
                 <Form.Control className={"ins"} as="textarea" id={"moderators"} defaultValue={module.getModeratorId()} rows={5} />
 
                 <Link to={"/"} style={{marginTop: "1rem", alignSelf: "center"}}>
-                    <Button variant={"flat"} type={"submit"} style={{ border: "solid 2px white"}}>Save Changes</Button>
+                    <Button variant={"flat"} type={"submit"}>Save Changes</Button>
                 </Link>
             </Form>
         );

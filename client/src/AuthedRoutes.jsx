@@ -6,16 +6,17 @@ import Home from "./Home.jsx";
 
 // Routes available to authenticated users
 const AuthedRoutes = ({ logout }) => {
-
-    return (
-        <div className="content">
-            <Button variant="flat" onClick={logout}>Logout</Button>
-            <Routes>
-                <Route path={"/"} element={<Home/>}/>
-                <Route path="*" element={<NotFound/>} />
-            </Routes>
-        </div>
-    );
+	return (
+		<div className="content">
+			<Button variant="flat" onClick={logout}>
+				Logout
+			</Button>
+			<Routes>
+				<Route path={"/"} element={<Home />} />
+				<Route path="*" element={<NotFound />} />
+			</Routes>
+		</div>
+	);
 };
 
 export default AuthedRoutes;

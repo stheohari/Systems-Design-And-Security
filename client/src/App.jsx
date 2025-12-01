@@ -1,51 +1,56 @@
 import { useEffect, useState } from "react";
 
-import {Alert, Container, Navbar, Button, Image} from "react-bootstrap";
-import {Link, useLocation, useNavigate} from "react-router-dom";
+import { Alert, Container, Navbar, Button, Image } from "react-bootstrap";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
-import 'bootstrap/dist/css/bootstrap.min.css';
+import "bootstrap/dist/css/bootstrap.min.css";
 
 import AuthedRoutes from "./AuthedRoutes.jsx";
 import UnauthedRoutes from "./UnauthedRoutes.jsx";
 import { ModuleContext } from "./contexts/ModuleContext.jsx";
 import { UserContext } from "./contexts/UserContext.jsx";
-import Module from "./models/Module.js";
 
 const App = () => {
-
 	const [token, setToken] = useState("");
 	const [user, setUser] = useState({});
 	const [errorMessage, setErrorMessage] = useState("");
 	const [modules, setModules] = useState(
 		// dummy modules for testing before api is functional
 		[
-			new Module ("CS101", "Introduction to Computer Science", "Dr. Smith", "Prof. Johnson"),
-			new Module ("MA202", "Advanced Mathematics", "Dr. Brown", "Dr. Davis"),
-			new Module ("PH303", "Physics III", "Dr. Wilson", "Prof. Taylor"),
-			new Module ("EN404", "English Literature", "Dr. Moore", "Prof. Anderson")
-		]);
-	modules[0].setName(1);
+			[
+				"CS101",
+				"Introduction to Computer Science",
+				"Dr. Smith",
+				"Prof. Johnson",
+				["AS123", "AS456", "AS789"],
+			],
+			["MA202", "Advanced Mathematics", "Dr. Brown", "Dr. Davis", ["AS234", "AS567"]],
+			["PH303", "Physics III", "Dr. Wilson", "Prof. Taylor", ["AS345", "AS678"]],
+			["EN404", "English Literature", "Dr. Moore", "Prof. Anderson", ["AS456", "AS789"]],
+		]
+	);
 
 	// handles unknown errors from api requests
 	const errorHandler = (error) => {
-		console.dir(error)
-		setErrorMessage(error.response.data.message ?? "An unknown error occurred")
+		console.dir(error);
+		setErrorMessage(error.response.data.message ?? "An unknown error occurred");
 		if (error.response.data.errors) {
-			return Promise.reject(error.response.data.errors)
+			return Promise.reject(error.response.data.errors);
 		}
 	};
 
 	// api url base for requests
 	const BASE_URL = "http://localhost:8080";
 
-	const authorisedRequest = (url, method, data = {}) => axios({
-		method,
-		url: `${BASE_URL}${url}`,
-		data,
-		headers: {
-			"Authorization": `Bearer ${token}`
-		}
-	}).catch(errorHandler);
+	const authorisedRequest = (url, method, data = {}) =>
+		axios({
+			method,
+			url: `${BASE_URL}${url}`,
+			data,
+			headers: {
+				Authorization: `Bearer ${token}`,
+			},
+		}).catch(errorHandler);
 
 	// handles storing login data once api works
 	const loginHandler = ({ data }) => {
@@ -55,9 +60,9 @@ const App = () => {
 		if (user.modules) {
 			setModules(data.user.modules);
 		}
-		nav("/")
+		nav("/");
 		localStorage.setItem("token", data.token);
-		localStorage.setItem("user", JSON.stringify(data.user))
+		localStorage.setItem("user", JSON.stringify(data.user));
 	};
 
 	useEffect(() => {
@@ -68,16 +73,22 @@ const App = () => {
 	// axios based auth handler
 	const client = {
 		getModules: (id) => authorisedRequest(`/modules/${id}`, "GET"),
-		signup: (data) => axios({
-			method: "POST",
-			url: `${BASE_URL}/auth/signup`,
-			data
-		}).then(loginHandler).catch(errorHandler),
-		login: (data) => axios({
-			method: "POST",
-			url: `${BASE_URL}/auth/login`,
-			auth: data,
-		}).then(loginHandler).catch(errorHandler),
+		signup: (data) =>
+			axios({
+				method: "POST",
+				url: `${BASE_URL}/auth/signup`,
+				data,
+			})
+				.then(loginHandler)
+				.catch(errorHandler),
+		login: (data) =>
+			axios({
+				method: "POST",
+				url: `${BASE_URL}/auth/login`,
+				auth: data,
+			})
+				.then(loginHandler)
+				.catch(errorHandler),
 	};
 
 	const nav = useNavigate();
@@ -98,12 +109,12 @@ const App = () => {
 
 	const addModule = () => {
 		nav("/logout");
-	}
+	};
 
 	return (
 		<Container>
 			{/* Customised styles go here */}
-			<style type="text/css">
+			<style type='text/css'>
 				{`
 					h1, h2, h3, h4, h5, h6 {
 						font-family: "Source Serif", Georgia, serif; !important
@@ -111,6 +122,10 @@ const App = () => {
 					
 					p, label, a, span, div {
 						font-family: "Source Sans", Helvetica, Arial, sans-serif; !important;
+					}
+
+					body {
+					    height: 120vh;
 					}
 					
 					.container {
@@ -177,36 +192,52 @@ const App = () => {
 			{/* Header Bar across all pages */}
 			<Navbar variant={"custom"}>
 				<Link to={"https://sheffield.ac.uk"} target={"_blank"}>
-					<Image src={"/imgs/uni-logo-white.png"} alt={"University Logo"} height={50} style={{ marginLeft: "5vw", marginRight: "10vw" }}/>
+					<Image
+						src={"/imgs/uni-logo-white.png"}
+						alt={"University Logo"}
+						height={50}
+						style={{ marginLeft: "5vw", marginRight: "10vw" }}
+					/>
 				</Link>
 
 				<Link to={"/"} style={{ textDecoration: "none", color: "white" }}>
-					<h2 style={{marginBottom: "0", marginTop: "0" }}>Assessment Progress Tracker</h2>
+					<h2 style={{ marginBottom: "0", marginTop: "0" }}>Assessment Progress Tracker</h2>
 				</Link>
 				{/*{user && user.role === "module-lead" && (*/}
-					<Button variant={"flat"} style={{ marginLeft: "auto" }} onClick={addModule} disabled={token === ""}>
-						Add Module
-					</Button>
+				<Button
+					variant={"flat"}
+					style={{ marginLeft: "auto" }}
+					onClick={addModule}
+					disabled={token === ""}
+				>
+					Add Module
+				</Button>
 				{/*)}
 				{user && (*/}
-					<Button variant={"flat"} style={{ marginLeft: "5vw" }} onClick={logout} disabled={token === ""}>
-						Logout
-					</Button>
+				<Button
+					variant={"flat"}
+					style={{ marginLeft: "5vw" }}
+					onClick={logout}
+					disabled={token === ""}
+				>
+					Logout
+				</Button>
 				{/*)}*/}
 			</Navbar>
 
 			{errorMessage !== "" && (
-				<Alert className="content" variant="danger">
+				<Alert className='content' variant='danger'>
 					{errorMessage}
 				</Alert>
 			)}
 			<UserContext value={user}>
 				<ModuleContext value={modules}>
 					{/* Checks whether to use authenticated routes or not */}
-					{token === ""
-						? <UnauthedRoutes client={client} module={null}/>
-						: <AuthedRoutes user={user} client={client} logout={logout}/>
-					}
+					{token === "" ? (
+						<UnauthedRoutes client={client} module={null} />
+					) : (
+						<AuthedRoutes user={user} client={client} logout={logout} />
+					)}
 				</ModuleContext>
 			</UserContext>
 		</Container>

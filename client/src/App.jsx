@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useReducer } from "react";
 
 import { Alert, Container, Navbar, Button, Image } from "react-bootstrap";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -7,28 +7,42 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 import AuthedRoutes from "./AuthedRoutes.jsx";
 import UnauthedRoutes from "./UnauthedRoutes.jsx";
-import { ModuleContext } from "./contexts/ModuleContext.jsx";
+import { ModuleContext, ModuleDispatchContext } from "./contexts/ModuleContext.jsx";
 import { UserContext } from "./contexts/UserContext.jsx";
 
 const App = () => {
 	const [token, setToken] = useState("");
 	const [user, setUser] = useState({});
 	const [errorMessage, setErrorMessage] = useState("");
-	const [modules, setModules] = useState(
-		// dummy modules for testing before api is functional
+
+	const initialModules = [
 		[
-			[
-				"CS101",
-				"Introduction to Computer Science",
-				"Dr. Smith",
-				"Prof. Johnson",
-				["AS123", "AS456", "AS789"],
-			],
-			["MA202", "Advanced Mathematics", "Dr. Brown", "Dr. Davis", ["AS234", "AS567"]],
-			["PH303", "Physics III", "Dr. Wilson", "Prof. Taylor", ["AS345", "AS678"]],
-			["EN404", "English Literature", "Dr. Moore", "Prof. Anderson", ["AS456", "AS789"]],
-		]
-	);
+			"CS101",
+			"Introduction to Computer Science",
+			"Dr. Smith",
+			"Prof. Johnson",
+			["AS123", "AS456", "AS789"],
+		],
+		["MA202", "Advanced Mathematics", "Dr. Brown", "Dr. Davis", ["AS234", "AS567"]],
+		["PH303", "Physics III", "Dr. Wilson", "Prof. Taylor", ["AS345", "AS678"]],
+		["EN404", "English Literature", "Dr. Moore", "Prof. Anderson", ["AS456", "AS789"]],
+	];
+	const moduleReducer = (state, action) => {
+		switch (action.type) {
+			case "SET_MODULES":
+				return action.payload;
+			case "ADD_MODULE":
+				return [...state, action.payload];
+			case "UPDATE_MODULE":
+				return state.map((mod) => (mod[0] === action.payload[0] ? action.payload : mod));
+			case "REMOVE_MODULE":
+				return state.filter((mod) => mod[0] !== action.payload);
+			default:
+				return state;
+		}
+	};
+
+	const [modules, dispatch] = useReducer(moduleReducer, initialModules);
 
 	// handles unknown errors from api requests
 	const errorHandler = (error) => {
@@ -58,7 +72,7 @@ const App = () => {
 		setUser(data.user);
 		setErrorMessage("");
 		if (user.modules) {
-			setModules(data.user.modules);
+			dispatch({ type: "SET_MODULES", payload: data.user.modules });
 		}
 		nav("/");
 		localStorage.setItem("token", data.token);
@@ -105,10 +119,6 @@ const App = () => {
 		localStorage.removeItem("token");
 		localStorage.removeItem("user");
 		nav("/");
-	};
-
-	const addModule = () => {
-		nav("/logout");
 	};
 
 	return (
@@ -203,15 +213,17 @@ const App = () => {
 				<Link to={"/"} style={{ textDecoration: "none", color: "white" }}>
 					<h2 style={{ marginBottom: "0", marginTop: "0" }}>Assessment Progress Tracker</h2>
 				</Link>
+
 				{/*{user && user.role === "module-lead" && (*/}
-				<Button
-					variant={"flat"}
-					style={{ marginLeft: "auto" }}
-					onClick={addModule}
-					disabled={token === ""}
+				<Link
+					className={"btn-flat"}
+					style={{ marginLeft: "auto", textDecoration: "none", borderRadius: "12px" }}
+					to={"/module/add"}
 				>
-					Add Module
-				</Button>
+					<Button variant={"flat"} type={"button"} disabled={token === ""}>
+						Add Module
+					</Button>
+				</Link>
 				{/*)}
 				{user && (*/}
 				<Button
@@ -225,19 +237,26 @@ const App = () => {
 				{/*)}*/}
 			</Navbar>
 
+			{/* Error message alert box */}
 			{errorMessage !== "" && (
 				<Alert className='content' variant='danger'>
 					{errorMessage}
 				</Alert>
 			)}
+
+			{/* User Context allows passing user data through stack without needing props */}
 			<UserContext value={user}>
+				{/* Module Context allows passing modules through stack without needing props */}
 				<ModuleContext value={modules}>
-					{/* Checks whether to use authenticated routes or not */}
-					{token === "" ? (
-						<UnauthedRoutes client={client} module={null} />
-					) : (
-						<AuthedRoutes user={user} client={client} logout={logout} />
-					)}
+					{/* Module Dispatch Context allows passing module edit functions through stack without needing props */}
+					<ModuleDispatchContext value={moduleReducer}>
+						{/* Checks whether to use authenticated routes or not */}
+						{token === "" ? (
+							<UnauthedRoutes client={client} module={null} />
+						) : (
+							<AuthedRoutes user={user} client={client} logout={logout} />
+						)}
+					</ModuleDispatchContext>
 				</ModuleContext>
 			</UserContext>
 		</Container>

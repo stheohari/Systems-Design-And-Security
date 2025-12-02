@@ -41,7 +41,12 @@ const ModuleView = () => {
 									<Button variant={"flat"} href={`./${code}/assessment/${index}`}>
 										View
 									</Button>
-									<Button variant={"flat"} href={`./${code}/assessment/${index}/edit`} style={{ marginLeft: "1rem" }}>
+									<Button
+										variant={"flat"}
+										href={`./${code}/assessment/${index}/edit`}
+										style={{ marginLeft: "1rem" }}
+										isNew={false}
+									>
 										Edit
 									</Button>
 								</td>

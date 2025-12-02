@@ -128,13 +128,10 @@ const App = () => {
 		nav("/");
 	};
 
-<<<<<<< Updated upstream
-=======
 	const addModule = () => {
-		nav("/add-module");
+		nav("/");
 	};
 
->>>>>>> Stashed changes
 	return (
 		<Container>
 			{/* Customised styles go here */}

@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { ModuleContext } from "./contexts/ModuleContext.jsx";
 import { Button, Card, Table } from "react-bootstrap";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 const ModuleView = () => {
 	const code = useParams().code;
@@ -11,10 +11,15 @@ const ModuleView = () => {
 	const moduleDesc = module[1] + " led by " + module[2] + ", moderated by " + module[3] + ".";
 
 	return (
-		<div className={"content module-view"}>
+		<div className={"content module-view"} style={{ display: "flex", flexDirection: "column" }}>
 			<h1>{module[1] ? module[0] + " " + module[1] : "Module not found"}</h1>
 			<Card>
-				<Button variant={"flat"} href={`./${code}/edit`} style={{ alignSelf: "flex-end" }}>
+				<Button
+					variant={"flat"}
+					href={`./${code}/edit`}
+					style={{ alignSelf: "flex-end" }}
+					isNew={false}
+				>
 					Edit Module Details
 				</Button>
 
@@ -31,21 +36,20 @@ const ModuleView = () => {
 						</tr>
 					</thead>
 					<tbody>
-						{module[4].map((assessment, index) => (
-							<tr key={index}>
+						{module[4].map((assessment) => (
+							<tr key={assessment}>
 								<td>{assessment}</td>
 								<td>{"type"}</td>
 								<td>{"status"}</td>
 								<td>{"due"}</td>
 								<td style={{ width: "15rem" }}>
-									<Button variant={"flat"} href={`./${code}/assessment/${index}`}>
+									<Button variant={"flat"} href={`./${code}/assessment/${assessment}`}>
 										View
 									</Button>
 									<Button
 										variant={"flat"}
-										href={`./${code}/assessment/${index}/edit`}
+										href={`./${code}/assessment/${assessment}/edit`}
 										style={{ marginLeft: "1rem" }}
-										isNew={false}
 									>
 										Edit
 									</Button>
@@ -55,6 +59,10 @@ const ModuleView = () => {
 					</tbody>
 				</Table>
 			</Card>
+
+			<Link to={"/"} style={{ margin: "1rem", alignSelf: "center" }}>
+				<Button variant={"flat"}>Exit Module View</Button>
+			</Link>
 		</div>
 	);
 };

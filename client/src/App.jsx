@@ -103,6 +103,13 @@ const App = () => {
 			})
 				.then(loginHandler)
 				.catch(errorHandler),
+		addModule: (data) =>
+			axios({
+				method: "POST",
+				url: `${BASE_URL}/module`,
+				auth:data,
+			})
+			    .catch(errorHandler),
 	};
 
 	const nav = useNavigate();
@@ -121,6 +128,13 @@ const App = () => {
 		nav("/");
 	};
 
+<<<<<<< Updated upstream
+=======
+	const addModule = () => {
+		nav("/add-module");
+	};
+
+>>>>>>> Stashed changes
 	return (
 		<Container>
 			{/* Customised styles go here */}

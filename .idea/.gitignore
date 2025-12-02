@@ -1,0 +1,13 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+/modules.xml
+/compiler.xml
+/encodings.xml
+/IntelliLang.xml
+/jarRepositories.xml
+/misc.xml
+/team-project-team-26.iml
+/vcs.xml

@@ -103,6 +103,13 @@ const App = () => {
 			})
 				.then(loginHandler)
 				.catch(errorHandler),
+		addModule: (data) =>
+			axios({
+				method: "POST",
+				url: `${BASE_URL}/module`,
+				auth:data,
+			})
+			    .catch(errorHandler),
 	};
 
 	const nav = useNavigate();
@@ -118,6 +125,10 @@ const App = () => {
 		setUser({});
 		localStorage.removeItem("token");
 		localStorage.removeItem("user");
+		nav("/");
+	};
+
+	const addModule = () => {
 		nav("/");
 	};
 

@@ -1,5 +1,13 @@
+import { useParams } from "react-router-dom";
+
 const AssessmentEdit = () => {
-	return <div>Assessment Edit Page</div>;
+	const code = useParams().index;
+
+	return (
+		<div className={"content assessment-edit"}>
+			<h1>Edit Assessment {code}</h1>
+		</div>
+	);
 };
 
 export default AssessmentEdit;

@@ -1,4 +1,4 @@
-package com.team26.project.domain;
+ package com.team26.project.domain;
 import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
@@ -32,7 +32,7 @@ public class Assessment {
     private User checker;
 
     @ManyToOne
-    @JoinColumn(name = "currentState")   // FK column in Assessments table
+    @JoinColumn(name = "current_State_id")   // FK column in Assessments table
     private AssessmentState currentState;
     
     private boolean teamMarked;
@@ -78,6 +78,9 @@ public class Assessment {
     }
     public AssessmentState getCurrentState() {
         return currentState;
+    }
+    public void setCurrentState(AssessmentState currentState){
+        this.currentState = currentState;
     }
     
     

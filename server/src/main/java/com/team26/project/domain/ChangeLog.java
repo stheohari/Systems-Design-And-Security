@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 @Table(name = "change_logs")
 public class ChangeLog {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)#
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long changeLogId;
     private String summary;
     @ManyToOne

@@ -1,19 +1,20 @@
 package com.team26.project.dto;
-import java.LocalDateTime;
-import com.team26.project.domain
+import java.time.LocalDate;
+import com.team26.project.domain.*;
+import com.team26.project.domain.Module;
 
 
 public class AssessmentDTO {
     private Long assessmentId;
     private String type;
     private String title;
-    private Long moduleCode;
+    private String moduleCode;
     private Long setterId;
     private Long checkerId;
     private Long currentStateId;
     private boolean teamMarked;
     private boolean autograded;
-    private LocalDateTime date;
+    private LocalDate date;
 
     public AssessmentDTO() {}
     // Getters and Setters
@@ -35,10 +36,10 @@ public class AssessmentDTO {
     public void setTitle(String title) {
         this.title = title;
     }
-    public Long getModuleCode() {
+    public String getModuleCode() {
         return moduleCode;
     }
-    public void setModuleCode(Long moduleCode) {
+    public void setModuleCode(String moduleCode) {
         this.moduleCode = moduleCode;
     }
     public Long getSetterId() {
@@ -71,10 +72,10 @@ public class AssessmentDTO {
     public void setAutograded(boolean autograded) {
         this.autograded = autograded;
     }
-    public LocalDateTime getDate() {
+    public LocalDate getDate() {
         return date;
     }
-    public void setDate(LocalDateTime date) {
+    public void setDate(LocalDate date) {
         this.date = date;
     }
     public Assessment toEntity(Module module, User setter, User checker, AssessmentState currentState) {

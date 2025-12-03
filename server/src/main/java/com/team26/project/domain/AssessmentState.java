@@ -30,7 +30,7 @@ public class AssessmentState {
     private LocalDateTime timestamp;
 
     //getters and setters
-    public Long getStateIdId() {
+    public Long getStateId() {
         return stateId;
     }
     public void setStateId(Long stateId) {

@@ -5,15 +5,42 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-import AuthedRoutes from "./AuthedRoutes.jsx";
-import UnauthedRoutes from "./UnauthedRoutes.jsx";
+import AuthedRoutes from "./routes/AuthedRoutes.jsx";
+import UnauthedRoutes from "./routes/UnauthedRoutes.jsx";
 import { ModuleContext, ModuleDispatchContext } from "./contexts/ModuleContext.jsx";
 import { UserContext } from "./contexts/UserContext.jsx";
+import { AssessmentContext, AssessmentDispatchContext } from "./contexts/AssessmentContext.jsx";
 
 const App = () => {
 	const [token, setToken] = useState("");
 	const [user, setUser] = useState({});
 	const [errorMessage, setErrorMessage] = useState("");
+
+	const initialAssessments = [
+		["AS123", "CS101", "Assignment 1", "coursework", "2024-10-01", "completed"],
+		["AS456", "CS101", "Midterm Exam", "exam", "2024-11-15", "pending"],
+		["AS789", "CS101", "Final Project", "internal", "2024-12-20", "pending"],
+		["AS234", "MA202", "Problem Set 1", "coursework", "2024-10-05", "completed"],
+		["AS567", "MA202", "Final Exam", "exam", "2024-12-15", "pending"],
+		["AS345", "PH303", "Lab Report", "coursework", "2024-10-10", "completed"],
+		["AS678", "PH303", "Final Exam", "exam", "2024-12-18", "pending"],
+		["AS456", "EN404", "Essay 1", "coursework", "2024-10-12", "completed"],
+		["AS789", "EN404", "Final Paper", "coursework", "2024-12-22", "pending"],
+	];
+	const assessmentReducer = (state, action) => {
+		switch (action.type) {
+			case "SET_ASSESSMENTS":
+				return action.payload;
+			case "ADD_ASSESSMENT":
+				return [...state, action.payload];
+			case "UPDATE_ASSESSMENT":
+				return state.map((assess) => (assess[0] === action.payload[0] ? action.payload : assess));
+			case "REMOVE_ASSESSMENT":
+				return state.filter((assess) => assess[0] !== action.payload);
+			default:
+				return state;
+		}
+	};
 
 	const initialModules = [
 		[
@@ -21,12 +48,31 @@ const App = () => {
 			"Introduction to Computer Science",
 			"Dr. Smith",
 			"Prof. Johnson",
-			["AS123", "AS456", "AS789"],
+			initialAssessments.map((assess) => assess).filter((assess) => assess[1] === "CS101"),
 		],
-		["MA202", "Advanced Mathematics", "Dr. Brown", "Dr. Davis", ["AS234", "AS567"]],
-		["PH303", "Physics III", "Dr. Wilson", "Prof. Taylor", ["AS345", "AS678"]],
-		["EN404", "English Literature", "Dr. Moore", "Prof. Anderson", ["AS456", "AS789"]],
+		[
+			"MA202",
+			"Advanced Mathematics",
+			"Dr. Brown",
+			"Dr. Davis",
+			initialAssessments.map((assess) => assess).filter((assess) => assess[1] === "MA202"),
+		],
+		[
+			"PH303",
+			"Physics III",
+			"Dr. Wilson",
+			"Prof. Taylor",
+			initialAssessments.map((assess) => assess).filter((assess) => assess[1] === "PH303"),
+		],
+		[
+			"EN404",
+			"English Literature",
+			"Dr. Moore",
+			"Prof. Anderson",
+			initialAssessments.map((assess) => assess).filter((assess) => assess[1] === "EN404"),
+		],
 	];
+	console.log(initialModules);
 	const moduleReducer = (state, action) => {
 		switch (action.type) {
 			case "SET_MODULES":
@@ -43,6 +89,7 @@ const App = () => {
 	};
 
 	const [modules, dispatch] = useReducer(moduleReducer, initialModules);
+	const [assessments, dispatchAssessments] = useReducer(assessmentReducer, initialAssessments);
 
 	// handles unknown errors from api requests
 	const errorHandler = (error) => {
@@ -218,7 +265,7 @@ const App = () => {
 				<Link
 					className={"btn-flat"}
 					style={{ marginLeft: "auto", textDecoration: "none", borderRadius: "12px" }}
-					to={"/module/add"}
+					to={"module/add"}
 				>
 					<Button variant={"flat"} type={"button"} disabled={token === ""}>
 						Add Module
@@ -250,12 +297,16 @@ const App = () => {
 				<ModuleContext value={modules}>
 					{/* Module Dispatch Context allows passing module edit functions through stack without needing props */}
 					<ModuleDispatchContext value={moduleReducer}>
-						{/* Checks whether to use authenticated routes or not */}
-						{token === "" ? (
-							<UnauthedRoutes client={client} module={null} />
-						) : (
-							<AuthedRoutes user={user} client={client} logout={logout} />
-						)}
+						<AssessmentContext value={assessments}>
+							<AssessmentDispatchContext value={dispatchAssessments}>
+								{/* Checks whether to use authenticated routes or not */}
+								{token === "" ? (
+									<UnauthedRoutes client={client} module={null} />
+								) : (
+									<AuthedRoutes user={user} client={client} logout={logout} />
+								)}
+							</AssessmentDispatchContext>
+						</AssessmentContext>
 					</ModuleDispatchContext>
 				</ModuleContext>
 			</UserContext>

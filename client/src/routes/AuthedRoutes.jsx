@@ -1,8 +1,8 @@
-import { Alert, Button } from "react-bootstrap";
+import { Button } from "react-bootstrap";
 import { Route, Routes } from "react-router-dom";
 
-import NotFound from "./NotFound.jsx";
-import Home from "./Home.jsx";
+import NotFound from "../NotFound.jsx";
+import Home from "../Home.jsx";
 
 // Routes available to authenticated users
 const AuthedRoutes = ({ logout }) => {

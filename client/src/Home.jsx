@@ -1,4 +1,4 @@
-import ModuleCard from "./ModuleCard.jsx";
+import ModuleCard from "./moduleViews/ModuleCard.jsx";
 import { useContext } from "react";
 import { ModuleContext } from "./contexts/ModuleContext.jsx";
 

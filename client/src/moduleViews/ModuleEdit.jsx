@@ -1,10 +1,12 @@
 import { useContext } from "react";
-import { ModuleContext, ModuleDispatchContext } from "./contexts/ModuleContext";
+import { ModuleContext, ModuleDispatchContext } from "../contexts/ModuleContext.jsx";
 import { Form, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
-const ModuleEdit = ({ isNew }) => {
+const ModuleEdit = () => {
 	const modules = useContext(ModuleContext);
 	const dispatch = useContext(ModuleDispatchContext);
+	const isNew = window.location.pathname.includes("add");
+
 	const update = () => {
 		if (isNew) {
 			dispatch(modules, {
@@ -14,7 +16,6 @@ const ModuleEdit = ({ isNew }) => {
 					title: document.getElementById("moduleTitle")?.value,
 					leadId: document.getElementById("moduleLeadId")?.value,
 					moderators: document.getElementById("moderators")?.value,
-					assessments: document.getElementById("assessments")?.value,
 				},
 			});
 		} else {
@@ -27,7 +28,6 @@ const ModuleEdit = ({ isNew }) => {
 					title: document.getElementById("moduleTitle")?.value || module[1],
 					leadId: document.getElementById("moduleLeadId")?.value || module[2],
 					moderators: document.getElementById("moderators")?.value || module[3],
-					assessments: document.getElementById("assessments")?.value || module[4],
 				},
 			});
 		}
@@ -56,10 +56,7 @@ const ModuleEdit = ({ isNew }) => {
 				<label htmlFor={"moderators"}>Module Moderator ID(s):</label>
 				<textarea className={"ins"} id={"moderators"} rows={5} />
 
-				<label htmlFor={"assessments"}>Assessments:</label>
-				<textarea className={"ins"} id={"assessments"} rows={5} />
-
-				<Button variant={"flat"} type={"submit"} onClick={update()}>
+				<Button variant={"flat"} type={"submit"} onClick={() => update()}>
 					Create Module
 				</Button>
 
@@ -93,15 +90,7 @@ const ModuleEdit = ({ isNew }) => {
 				<label htmlFor={"moderators"}>Module Moderator ID(s):</label>
 				<textarea className={"ins"} id={"moderators"} defaultValue={module[3]} rows={5} />
 
-				<label htmlFor={"assessments"}>Assessments:</label>
-				<textarea
-					className={"ins"}
-					id={"assessments"}
-					defaultValue={module[4].map((a) => a).join("\n")}
-					rows={5}
-				/>
-
-				<Button variant={"flat"} type={"submit"} onClick={update()}>
+				<Button variant={"flat"} type={"submit"} onClick={() => update()}>
 					Save Changes
 				</Button>
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { Card, Button } from "react-bootstrap";
-import { ModuleContext } from "./contexts/ModuleContext.jsx";
+import { ModuleContext } from "../contexts/ModuleContext.jsx";
 import { Link } from "react-router-dom";
 
 // card component for displaying module information on home view

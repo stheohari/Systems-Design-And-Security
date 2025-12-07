@@ -1,12 +1,14 @@
 import { Route, Routes } from "react-router-dom";
 
 import LoginForm from "./LoginForm.jsx";
-import RegisterForm from "./RegisterForm.jsx";
-import NotFound from "./NotFound.jsx";
-import Home from "./Home.jsx";
-import ModuleView from "./ModuleView.jsx";
-import ModuleEdit from "./ModuleEdit.jsx";
 import AddModule from "./AddModule.jsx";
+import RegisterForm from "../RegisterForm.jsx";
+import NotFound from "../NotFound.jsx";
+import Home from "../Home.jsx";
+import ModuleView from "../moduleViews/ModuleView.jsx";
+import ModuleEdit from "../moduleViews/ModuleEdit.jsx";
+import AssessmentView from "../assessmentViews/AssessmentView.jsx";
+import AssessmentEdit from "../assessmentViews/AssessmentEdit.jsx";
 
 // Routes which can be accessed without authentication
 const UnauthedRoutes = ({ client }) => {
@@ -18,7 +20,10 @@ const UnauthedRoutes = ({ client }) => {
 			<Route path={"module/add"} element={<ModuleEdit isNew={true} />} />
 			<Route path={"module/:code"} element={<ModuleView />} />
 			<Route path={"module/:code/edit"} element={<ModuleEdit />} />
-			<Route path={"/add-module"} element={<AddModule client={client} />} />
+			<Route path={"module/:code/assessment/:index"} element={<AssessmentView />} />
+			<Route path={"module/:code/assessment/:index/edit"} element={<AssessmentEdit />} />
+			<Route path={"module/:code/assessment/add"} element={<AssessmentEdit />} />
+
 			<Route path={"signup"} element={<RegisterForm client={client} />} />
 			<Route path="*" element={<NotFound />} />
 		</Routes>

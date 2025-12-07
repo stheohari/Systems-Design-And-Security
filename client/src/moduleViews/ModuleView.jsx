@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { ModuleContext } from "./contexts/ModuleContext.jsx";
+import { ModuleContext } from "../contexts/ModuleContext.jsx";
 import { Button, Card, Table } from "react-bootstrap";
 import { useParams, Link } from "react-router-dom";
 
@@ -7,6 +7,7 @@ const ModuleView = () => {
 	const code = useParams().code;
 	// const user = useContext(UserContext)
 	const module = useContext(ModuleContext).find((mod) => mod[0] === code);
+	console.log(module[4]);
 
 	const moduleDesc = module[1] + " led by " + module[2] + ", moderated by " + module[3] + ".";
 
@@ -28,27 +29,31 @@ const ModuleView = () => {
 				<Table style={{ margin: "1rem" }} striped>
 					<thead>
 						<tr>
+							<th>Assessment ID</th>
+							<th>Module</th>
 							<th>Assessment</th>
 							<th>Type</th>
-							<th>Status</th>
 							<th>Due Date</th>
+							<th>Status</th>
 							<th></th>
 						</tr>
 					</thead>
 					<tbody>
-						{module[4].map((assessment) => (
-							<tr key={assessment}>
-								<td>{assessment}</td>
-								<td>{"type"}</td>
-								<td>{"status"}</td>
-								<td>{"due"}</td>
+						{module[4]?.map((assessment) => (
+							<tr key={assessment[0]}>
+								<td>{assessment[0]}</td>
+								<td>{assessment[1]}</td>
+								<td>{assessment[2]}</td>
+								<td>{assessment[3]}</td>
+								<td>{assessment[4]}</td>
+								<td>{assessment[5]}</td>
 								<td style={{ width: "15rem" }}>
-									<Button variant={"flat"} href={`./${code}/assessment/${assessment}`}>
+									<Button variant={"flat"} href={`./${code}/assessment/${assessment[0]}`}>
 										View
 									</Button>
 									<Button
 										variant={"flat"}
-										href={`./${code}/assessment/${assessment}/edit`}
+										href={`./${code}/assessment/${assessment[0]}/edit`}
 										style={{ marginLeft: "1rem" }}
 									>
 										Edit
@@ -56,6 +61,13 @@ const ModuleView = () => {
 								</td>
 							</tr>
 						))}
+						<tr>
+							<td colSpan={7} style={{ textAlign: "left" }}>
+								<Button variant={"flat"} href={`./${code}/assessment/add`}>
+									Add New Assessment
+								</Button>
+							</td>
+						</tr>
 					</tbody>
 				</Table>
 			</Card>

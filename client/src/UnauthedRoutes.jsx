@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 
 import LoginForm from "./LoginForm.jsx";
-import AddModule from "./AddModule.jsx";
+import AddModule from "./moduleViews/AddModule.jsx";
 import RegisterForm from "./RegisterForm.jsx";
 import NotFound from "./NotFound.jsx";
 import Home from "./Home.jsx";

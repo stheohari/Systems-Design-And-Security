@@ -1,6 +1,6 @@
 import { useEffect, useState, useReducer } from "react";
 
-import { Alert, Container, Navbar, Button, Image } from "react-bootstrap";
+import {Alert, Container, Navbar, Button, Image, FormSelect} from "react-bootstrap";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -181,81 +181,8 @@ const App = () => {
 
 	return (
 		<Container>
-			{/* Customised styles go here */}
-			<style type='text/css'>
-				{`
-					h1, h2, h3, h4, h5, h6 {
-						font-family: "Source Serif", Georgia, serif; !important
-					}
-					
-					p, label, a, span, div {
-						font-family: "Source Sans", Helvetica, Arial, sans-serif; !important;
-					}
-
-					body {
-					    height: 120vh;
-					}
-					
-					.container {
-						font-family: font-family: "Merriweather Sans", Avenir, Helvetica, Arial, sans-serif; !important;
-					}	
-				
-					.btn-flat {
-						background-color: #6E29A9;
-						color: white;
-						max-width: fit-content;
-						outline: none;
-					}
-					
-					.btn-flat:hover {
-						outline: 2px solid #6E29A9;
-						background-color: white;
-						color: #6E29A9;
-					}
-					
-					.btn:first-child:active {
-						outline: solid 4px #6E29A9;
-						background-color: #e9dcfb;
-						color: #6E29A9;
-					}
-					
-					.navbar-custom {
-						position: absolute;
-						top: 0; left: 0;
-						z-index: 1000;
-						
-						background-color: #6E29A9;
-						color: white;
-						
-						width: 100vw;
-						height: 8vh;
-						
-						padding-right: 2rem;
-					}
-					
-					.content {
-						margin-top: 10vh;
-						background-color: #e9dcfb;
-						padding: 2rem;
-						border-radius: 25px;
-					}
-					
-					.card {
-						background-color: white;
-						padding: 1rem;
-						margin-bottom: 5vh;
-						border-radius: 25px;
-						border: 2px solid #6E29A9;
-					}
-					
-					.ins {
-						background-color: white;
-						margin-bottom: 1rem;
-						border-radius: 15px;
-						border: 2px solid #6E29A9;
-					}
-				`}
-			</style>
+			{/* custom styles file */}
+			<link rel={"stylesheet"} href={"/css/styles.css"} />
 
 			{/* Header Bar across all pages */}
 			<Navbar variant={"custom"}>
@@ -272,50 +199,60 @@ const App = () => {
 					<h2 style={{ marginBottom: "0", marginTop: "0" }}>Assessment Progress Tracker</h2>
 				</Link>
 
-				{/*{user && user.role === "module-lead" && (*/}
+				{/*{ user && user.role === "module-lead" && ( */}
 				<Link
-					className={"btn-flat"}
-					style={{ marginLeft: "auto", textDecoration: "none", borderRadius: "12px" }}
+					style={{ marginLeft: "auto", textDecoration: "none", borderRadius: "12px", marginRight: "2vw" }}
 					to={"module/add"}
 				>
-					<Button variant={"flat"} type={"button"} disabled={token === ""}>
+					<Button variant={"flat"} type={"button"}>
 						Add Module
 					</Button>
 				</Link>
+				{/* ) */}
 
-				<Link
-					className={"btn-flat"}
-					style={{marginLeft: "auto", textDecoration: "none", borderRadius: "12px"}}
-					to={"/about-us"}
-				>
+				<div className={"dropdown opt-drop"}>
+					<p style={{justifySelf: "center", margin: 0}}>Options</p>
+					<i className={"arrow"}></i>
+					<div className={"dropdown-content"}>
+						<Link
+							className={"dropdown-btn"}
+							style={{marginLeft: "auto", textDecoration: "none", borderRadius: "12px"}}
+							to={"/about-us"}
+						>
 
-					<Button variant={"flat"} type="button" disabled={token === ""}>
-						About Us
-					</Button>
-				</Link>
+							<Button variant={"flat"} className={"ddb"} type="button" /*disabled={token === ""}*/>
+								About Us
+							</Button>
+						</Link>
 
-				<Link
-					className={"btn-flat"}
-					style={{marginLeft: "auto", textDecoration: "none", borderRadius: "12px"}}
-					to={"/help"}
-				>
+						<Link
+							className={"dropdown-btn"}
+							style={{marginLeft: "auto", textDecoration: "none", borderRadius: "12px"}}
+							to={"/help"}
+						>
 
-					<Button variant={"flat"} type="button" disabled={token === ""}>
-						Help
-					</Button>
-				</Link>
+							<Button variant={"flat"} className={"ddb"} type="button" /*disabled={token === ""}*/>
+								Help
+							</Button>
+						</Link>
 
-				{/*)}
-				{user && (*/}
-				<Button
-					variant={"flat"}
-					style={{ marginLeft: "3vw" }}
-					onClick={logout}
-					disabled={token === ""}
-				>
-					Logout
-				</Button>
-				{/*)}*/}
+						{/* user && ( */}
+						<Link to={"/"}
+							  className={"dropdown-btn"}
+							  style={{textDecoration: "none", borderRadius: "12px"}}
+						>
+							<Button
+								variant={"flat"}
+								className={"ddb"}
+								onClick={logout}
+								disabled={token === ""}
+							>
+								Logout
+							</Button>
+						</Link>
+						{/*)}*/}
+					</div>
+				</div>
 			</Navbar>
 
 			{/* Error message alert box */}

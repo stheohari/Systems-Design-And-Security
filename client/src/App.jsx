@@ -5,8 +5,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-import AuthedRoutes from "./routes/AuthedRoutes.jsx";
-import UnauthedRoutes from "./routes/UnauthedRoutes.jsx";
+import AuthedRoutes from "./AuthedRoutes.jsx";
+import UnauthedRoutes from "./UnauthedRoutes.jsx";
 import { ModuleContext, ModuleDispatchContext } from "./contexts/ModuleContext.jsx";
 import { UserContext } from "./contexts/UserContext.jsx";
 import { AssessmentContext, AssessmentDispatchContext } from "./contexts/AssessmentContext.jsx";
@@ -175,9 +175,9 @@ const App = () => {
 		nav("/");
 	};
 
-	const addModule = () => {
-		nav("/");
-	};
+	// const addModule = () => {
+	// 	nav("/");
+	// };
 
 	return (
 		<Container>
@@ -282,11 +282,34 @@ const App = () => {
 						Add Module
 					</Button>
 				</Link>
+
+				<Link
+					className={"btn-flat"}
+					style={{marginLeft: "auto", textDecoration: "none", borderRadius: "12px"}}
+					to={"/about-us"}
+				>
+
+					<Button variant={"flat"} type="button" disabled={token === ""}>
+						About Us
+					</Button>
+				</Link>
+
+				<Link
+					className={"btn-flat"}
+					style={{marginLeft: "auto", textDecoration: "none", borderRadius: "12px"}}
+					to={"/help"}
+				>
+
+					<Button variant={"flat"} type="button" disabled={token === ""}>
+						Help
+					</Button>
+				</Link>
+
 				{/*)}
 				{user && (*/}
 				<Button
 					variant={"flat"}
-					style={{ marginLeft: "5vw" }}
+					style={{ marginLeft: "3vw" }}
 					onClick={logout}
 					disabled={token === ""}
 				>

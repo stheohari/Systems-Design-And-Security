@@ -57,13 +57,13 @@ const AssessmentEdit = () => {
 			>
 				<h2>Add New Assessment</h2>
 				<label htmlFor={"assessmentCode"}>Assessment Code:</label>
-				<input className={"ins"} type='text' id={"assessmentCode"} />
+				<input className={"ins"} type='text' id={"assessmentCode"} placeholder = "Enter the assessment code here."/>
 
 				<label htmlFor={"assessmentTitle"}>Assessment Title:</label>
-				<input className={"ins"} type='text' id={"assessmentTitle"} />
+				<input className={"ins"} type='text' id={"assessmentTitle"} placeholder = "Enter the assessment title here."/>
 
 				<label htmlFor={"assessmentType"}>Assessment Type:</label>
-				<input className={"ins"} type='text' id={"assessmentType"} />
+				<input className={"ins"} type='text' id={"assessmentType"} placeholder = "Enter the assessment type here."/>
 
 				<label htmlFor={"assessmentDueDate"}>Assessment Due Date:</label>
 				<input className={"ins"} type='date' id={"assessmentDueDate"} />
@@ -91,10 +91,10 @@ const AssessmentEdit = () => {
 			>
 				<h2>Edit Assessment {index} Details for Module {code}</h2>
 				<label htmlFor={"assessmentTitle"}>Assessment Title:</label>
-				<input className={"ins"} type='text' id={"assessmentTitle"} defaultValue={assessment[1]} />
+				<input className={"ins"} type='text' id={"assessmentTitle"} placeholder = "Enter the assessment title here." defaultValue={assessment[1]} />
 
 				<label htmlFor={"assessmentType"}>Assessment Type:</label>
-				<input className={"ins"} type='text' id={"assessmentType"} defaultValue={assessment[2]} />
+				<input className={"ins"} type='text' id={"assessmentType"} placeholder = "Enter the assessment type here." defaultValue={assessment[2]} />
 
 				<label htmlFor={"assessmentDueDate"}>Assessment Due Date:</label>
 				<input

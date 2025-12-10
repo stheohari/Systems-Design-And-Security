@@ -12,6 +12,17 @@ import { UserContext } from "./contexts/UserContext.jsx";
 import { AssessmentContext, AssessmentDispatchContext } from "./contexts/AssessmentContext.jsx";
 
 const App = () => {
+	/**
+	 * This component handles routing and authentication
+	 * 
+	 * @param {string} token - Token for an authenticated user.
+	 * @param {string} errorMessage - Message displayed when theres an error.
+	 * @param {Array} initialAssessments - Lists of assessments. 
+	 * @param {Array} initialModules - List of modules.
+	 * @param {Function} assessmentReducer - manages different assessment arrays.
+	 * @param {Function} moduleReducer - manages different module arrays.
+	 * 
+	 */
 	const [token, setToken] = useState("");
 	const [user, setUser] = useState({});
 	const [errorMessage, setErrorMessage] = useState("");

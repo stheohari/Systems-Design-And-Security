@@ -5,6 +5,16 @@ import { Link } from "react-router-dom";
 import InputGroupText from "react-bootstrap/InputGroupText";
 
 const AssessmentView = () => {
+	/**
+	 * This component lets us view a assessments details. 
+	 * 
+	 * @param {Array} ass - Contains the assessment that matches the index.
+	 * @param {HTMLDialogElement} dialog - dialog element for leaving comments. 
+	 * @param {HTMLButtonElement} showButton - This opens the dialog.
+	 * @param {HTMLButtonElement} closeButton - This closes the dialog. 
+	 * @param {string} assessmentDesc - the description of the assessment.
+	 * 
+	 */
 	const assessments = useContext(AssessmentContext)
 	// const user = useContext(UserContext)
 

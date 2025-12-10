@@ -3,6 +3,13 @@ import { ModuleContext, ModuleDispatchContext } from "../contexts/ModuleContext.
 import { Form, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 const ModuleEdit = () => {
+	/**
+	 * This contains the edit and add views for modules. 
+	 * 
+	 * @param {Array} modules - This contains all the modules. 
+	 * @param {Function} dispatch - This contains the function to update modules.
+	 * @param {Function} update - This function dispatches adding or editing a module.
+	 */
 	const modules = useContext(ModuleContext);
 	const dispatch = useContext(ModuleDispatchContext);
 	const isNew = window.location.pathname.includes("add");

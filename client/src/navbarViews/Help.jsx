@@ -1,6 +1,10 @@
 import React from "react";
 
 export default function Help() {
+    /**
+     * This page contains information on how to submit a query, and a form for 
+     * help request. 
+     */
     return (
         <div className={"content"}>
             <h1>Help</h1>

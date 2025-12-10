@@ -4,6 +4,17 @@ import {Link} from "react-router-dom";
 import { AssessmentContext, AssessmentDispatchContext } from "../contexts/AssessmentContext.jsx";
 
 const AssessmentEdit = () => {
+	/**
+	 * This contains the forms for editing and adding assessments
+	 * 
+	 * @param {Array} assessments - Gets the assessment context.
+	 * @param {Function} dispatch - Gets the assessment dispatch context. 
+	 * @param {boolean} isNew - Returns true if the pathname includes add and false if not.
+	 * @param {string} code - the module code. 
+	 * @param {null|string} index - Assessment code if edit assessment, null if not. 
+	 * @param {Function} update - Function that dispatchs add assessment if isNew is true.
+	 * @param {Function} deleteAss - Function that deletes the selected assessment. 
+	 */
 	const assessments = useContext(AssessmentContext);
 	const dispatch = useContext(AssessmentDispatchContext);
 	const isNew = window.location.pathname.includes("add");

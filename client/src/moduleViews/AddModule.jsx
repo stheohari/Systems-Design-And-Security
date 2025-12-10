@@ -24,7 +24,7 @@ const AddModule = ({client}) => {
         };
 
         client.addModule(moduleData)
-            .then((response) => {
+            .then(() => {
                 setModuleCode("");
                 setModuleTitle("");
                 setModuleLead("");

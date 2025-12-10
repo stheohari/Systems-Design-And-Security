@@ -1,6 +1,11 @@
 import React from "react";
 
 export default function AboutUs() {
+    /**
+     * This page contains information on all the team members.
+     * 
+     * @param {Array} team - this list contains the names and emails of our group
+     */
     const team = [
         {name: "Sipho Yawe", email: "sypzikusooka1@sheffield.ac.uk"},
         {name: "Sophie Thompson", email: "slthompson2@sheffield.ac.uk"},

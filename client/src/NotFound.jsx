@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { Card } from "react-bootstrap";
 
 const NotFound = () => {
+	/**
+	 * This page contains the code for when a page can't be found, a default error page. 
+	 */
 	return (
 		<Card className={"content"}>
 			<h1 className={"card-title"}>

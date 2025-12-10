@@ -5,6 +5,14 @@ import { Link, useNavigate } from "react-router-dom";
 
 // Code for login form component - will display error on submit until api works
 const LoginForm = ({ client }) => {
+	/**
+	 * This contains the code for the login form. 
+	 * 
+	 * @param {Function} nav - navigation function from react router dom.
+	 * @param {const} passwordRef - this is the reference for the user password. 
+	 * @param {Function} submitHandker - Handles form submission and user login. 
+	 * 
+	 */
 	const nav = useNavigate();
 
 	const usernameRef = useRef(null);

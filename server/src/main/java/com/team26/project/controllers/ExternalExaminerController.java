@@ -20,6 +20,7 @@ import java.util.stream.Collectors;
 
  
 @RestController
+@CrossOrigin("http://localhost:8080")
 @RequestMapping("/api/external-examiner")
 
 public class ExternalExaminerController {

@@ -1,15 +1,15 @@
 package com.team26.project.controllers;
 
-import java.util.List;
-import java.util.Map;
-
+import com.team26.project.domain.AssessmentState;
+import com.team26.project.service.AssessmentStateService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.team26.project.domain.AssessmentState;
-import com.team26.project.service.AssessmentStateService;
+import java.util.List;
+import java.util.Map;
 
 @RestController
+@CrossOrigin("http://localhost:8080")
 @RequestMapping("/api/assessments")
 public class AssessmentStateController {
 

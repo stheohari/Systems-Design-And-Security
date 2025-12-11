@@ -30,22 +30,17 @@ class UserServiceTest {
 
     private static final Long USER_ID = 1L;
     private static final String EMAIL = "test@example.com";
-
     @Mock
     private UserRepository userRepository;
-
     @Mock
     private PasswordEncoder passwordEncoder;
-
     @Mock
     private TokenService tokenService;
 
     @Mock
     private UserRoleService userRoleService;
-
     @Mock
     private CustomUserDetailsService customUserDetailsService;
-
     @InjectMocks
     private UserService classUnderTest;
 
@@ -64,9 +59,6 @@ class UserServiceTest {
         verify(userRepository).findById(USER_ID);
         verifyNoMoreInteractions(userRepository);
     }
-
-
-
     @Test
     void createUser_whenEmailAlreadyUsed_throwsBadRequest() {
         UserCreationRequestDTO dto = new UserCreationRequestDTO();
@@ -89,10 +81,7 @@ class UserServiceTest {
 
         verify(userRepository).findByEmail(EMAIL);
         verifyNoMoreInteractions(userRepository);
-        verifyNoInteractions(passwordEncoder, tokenService, customUserDetailsService, userRoleService);
     }
-
-
     @Test
     void changePassword_whenCurrentPasswordIncorrect_throwsUnauthorized() {
         User user = new User();

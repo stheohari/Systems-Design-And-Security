@@ -25,16 +25,14 @@ import com.team26.project.service.FeedbackService;
 @ExtendWith(MockitoExtension.class)
 class FeedbackServiceTest {
 
-    private static final Long FEEDBACK_ID = 1L;
-    private static final Long ASSESSMENT_ID = 2L;
-    private static final Long USER_ID = 3L;
+    private static final Long FEEDBACK_ID = 67L;
+    private static final Long ASSESSMENT_ID = 73L;
+    private static final Long USER_ID = 69L;
 
     @Mock
     private FeedbackRepository feedbackRepository;
-
     @Mock
     private AssessmentRepository assessmentRepository;
-
     @Mock
     private UserRepository userRepository;
 
@@ -54,7 +52,6 @@ class FeedbackServiceTest {
         verifyNoMoreInteractions(feedbackRepository);
         verifyNoInteractions(assessmentRepository, userRepository);
     }
-
     @Test
     void getFeedbackById_whenMissing_throwsException() {
         when(feedbackRepository.findById(FEEDBACK_ID)).thenReturn(Optional.empty());
@@ -63,9 +60,7 @@ class FeedbackServiceTest {
                 IllegalArgumentException.class,
                 () -> classUnderTest.getFeedbackById(FEEDBACK_ID)
         );
-
         assertThat(ex.getMessage()).contains("Feedback not found");
-
         verify(feedbackRepository).findById(FEEDBACK_ID);
         verifyNoMoreInteractions(feedbackRepository);
         verifyNoInteractions(assessmentRepository, userRepository);
@@ -86,7 +81,6 @@ class FeedbackServiceTest {
         verifyNoMoreInteractions(assessmentRepository);
         verifyNoInteractions(feedbackRepository, userRepository);
     }
-
     @Test
     void createFeedback_whenValid_savesAndReturnsFeedback() {
         Assessment assessment = new Assessment();
@@ -100,16 +94,13 @@ class FeedbackServiceTest {
         Feedback result = classUnderTest.createFeedback(
                 ASSESSMENT_ID, USER_ID, "text", "INTERNAL"
         );
-
         assertThat(result).isSameAs(savedFeedback);
-
         verify(assessmentRepository).findById(ASSESSMENT_ID);
         verify(userRepository).findById(USER_ID);
         verify(feedbackRepository).save(any(Feedback.class));
 
         verifyNoMoreInteractions(assessmentRepository, userRepository, feedbackRepository);
     }
-
     @Test
     void deleteFeedback_whenMissing_throwsException() {
         when(feedbackRepository.findById(FEEDBACK_ID)).thenReturn(Optional.empty());
@@ -120,7 +111,6 @@ class FeedbackServiceTest {
         );
 
         assertThat(ex.getMessage()).contains("Feedback not found");
-
         verify(feedbackRepository).findById(FEEDBACK_ID);
         verifyNoMoreInteractions(feedbackRepository);
         verifyNoInteractions(assessmentRepository, userRepository);

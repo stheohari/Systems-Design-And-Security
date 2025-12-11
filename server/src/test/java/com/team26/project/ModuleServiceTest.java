@@ -45,11 +45,6 @@ class ModuleServiceTest {
 
     @InjectMocks
     private ModuleService classUnderTest;
-
-    // ---------------------------
-    // getModule tests
-    // ---------------------------
-
     @Test
     void getModule_whenExists_returnsModule() {
         Module module = new Module();
@@ -80,11 +75,6 @@ class ModuleServiceTest {
         verifyNoMoreInteractions(moduleRepository);
         verifyNoInteractions(userService, userRoleService, moduleStaffRepository);
     }
-
-    // ---------------------------
-    // createModule tests
-    // ---------------------------
-
     @Test
     void createModule_whenModeratorNotModuleLead_throwsForbidden() {
         ModuleCreationRequestDTO dto = new ModuleCreationRequestDTO();
@@ -108,11 +98,6 @@ class ModuleServiceTest {
         verifyNoMoreInteractions(userService);
         verifyNoInteractions(moduleRepository, userRoleService, moduleStaffRepository);
     }
-
-    // ---------------------------
-    // deleteModule tests
-    // ---------------------------
-
     @Test
     void deleteModule_whenModuleMissing_throwsNotFound() {
         when(moduleRepository.existsById(MODULE_CODE)).thenReturn(false);
@@ -129,5 +114,8 @@ class ModuleServiceTest {
         verifyNoInteractions(userService, userRoleService, moduleStaffRepository);
     }
 
+    
 
+
+    
 }

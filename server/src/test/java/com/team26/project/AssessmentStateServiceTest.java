@@ -27,18 +27,15 @@ import com.team26.project.service.UserService;
 @ExtendWith(MockitoExtension.class)
 class AssessmentStateServiceTest {
 
-    private static final Long ASSESSMENT_ID = 1L;
-    private static final Long USER_ID = 10L;
+    private static final Long ASSESSMENT_ID = 676767l;
 
     @Mock
     private AssessmentStateRepository stateRepository;
 
     @Mock
     private AssessmentRepository assessmentRepository;
-
     @Mock
     private UserService userService;
-
     @InjectMocks
     private AssessmentStateService classUnderTest;
 
@@ -62,7 +59,6 @@ class AssessmentStateServiceTest {
         verifyNoMoreInteractions(assessmentRepository, stateRepository);
         verifyNoInteractions(userService);
     }
-
     @Test
     void getHistoryForAssessment_whenAssessmentMissing_throwsNotFound() {
         when(assessmentRepository.findById(ASSESSMENT_ID)).thenReturn(Optional.empty());
@@ -79,7 +75,6 @@ class AssessmentStateServiceTest {
         verifyNoMoreInteractions(assessmentRepository);
         verifyNoInteractions(stateRepository, userService);
     }
-
     @Test
     void getLatestStateFromHistory_whenNoStates_returnsNull() {
         Assessment assessment = new Assessment();

@@ -168,6 +168,15 @@ const App = () => {
 				auth:data,
 			})
 			    .catch(errorHandler),
+		importModules: (formData) =>
+			axios({
+				method: "POST",
+				url: `${BASE_URL}/api/modules/import`,
+				data: formData,
+				headers: {
+					"Content-Type": "multipart/form-data",
+				},
+			}),
 	};
 
 	const nav = useNavigate();
@@ -212,11 +221,19 @@ const App = () => {
 
 				{/*{ user && user.role === "module-lead" && ( */}
 				<Link
-					style={{ marginLeft: "auto", textDecoration: "none", borderRadius: "12px", marginRight: "2vw" }}
+					style={{ marginLeft: "auto", textDecoration: "none", borderRadius: "12px", marginRight: "1vw" }}
 					to={"module/add"}
 				>
 					<Button variant={"flat"} type={"button"}>
 						Add Module
+					</Button>
+				</Link>
+				<Link
+					style={{ textDecoration: "none", borderRadius: "12px", marginRight: "2vw" }}
+					to={"module/import"}
+				>
+					<Button variant={"flat"} type={"button"}>
+						Import CSV
 					</Button>
 				</Link>
 				{/* ) */}

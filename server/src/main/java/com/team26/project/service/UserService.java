@@ -73,7 +73,7 @@ public class UserService {
             String dummyPassword = generateDummyPass(8);
             newUser.setPassword(passwordEncoder.encode(dummyPassword));
             newUser.setName(signupDTO.getName());
-            UserRoles role = UserRoles.valueOf(signupDTO.getRole());
+            UserRoles role = UserRoles.fromAuthorityString(signupDTO.getRole());
             if (!(role == UserRoles.TEACHING_SUPPORT || role == UserRoles.AUTHENTICATED_USER || role == UserRoles.EXAMS_OFFICER)) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not a valid role to create a role");
             }
@@ -156,6 +156,10 @@ public class UserService {
             }
             user.setPassword(passwordEncoder.encode(newPassword));
             userRepository.save(user);
+        }
+
+        public User getUserByEmail(String email) {
+            return userRepository.findByEmail(email).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, USER_NOT_FOUND));
         }
 
 

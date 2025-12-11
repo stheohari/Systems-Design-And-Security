@@ -42,7 +42,7 @@ public class ModuleController {
     @GetMapping("/my_modules")
     public ResponseEntity<List<Module>> getMyModules(@PathVariable Long id) {
         Optional<User> user = userRepository.findByEmail(SecurityContextHolder.getContext().getAuthentication().getName());
-        List<Module> modules = Stream.concat(moduleService.getModulesById(user.get().getId()).stream(), externalExaminerService.getModulesById(user.get().getId()).stream()).toList();
+        List<Module> modules = (List<Module>) Stream.concat(moduleService.getModulesById(user.get().getId()).stream(), externalExaminerService.getModulesById(user.get().getId()).stream());
         return ResponseEntity.ok(modules);
     }
 

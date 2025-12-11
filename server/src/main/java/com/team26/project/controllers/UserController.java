@@ -7,6 +7,7 @@ import com.team26.project.dto.UserCreationResponseDTO;
 import com.team26.project.service.UserService;
 import com.team26.project.stores.TokenRefreshStore;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -20,10 +21,21 @@ public class UserController {
         this.tokenRefreshStore = tokenRefreshStore;
     }
     @PostMapping("/create")
-    public UserCreationResponseDTO createUser(@RequestBody UserCreationRequestDTO userCreationRequestDTO) {
-        return userService.createUser(userCreationRequestDTO);
+    public ResponseEntity<UserCreationResponseDTO> createUser(@RequestBody UserCreationRequestDTO userCreationRequestDTO) {
+        return ResponseEntity.ok(userService.createUser(userCreationRequestDTO));
     }
-
+    @Transactional
+    @GetMapping("/testCreateEO")
+    public ResponseEntity<String> createTestUser() {
+        UserCreationRequestDTO  userCreationRequestDTO = new UserCreationRequestDTO();
+        userCreationRequestDTO.setEmail("c@sheffield.ac.uk");
+        userCreationRequestDTO.setName("Bonrad Cobinson");
+        userCreationRequestDTO.setRole("ROLE_EXAMS_OFFICER");
+        UserCreationResponseDTO responseDTO = userService.createUser(userCreationRequestDTO);
+        User user = userService.getUserByEmail(userCreationRequestDTO.getEmail());
+        userService.changePassword(user.getId(), responseDTO.getDummyPassword(), "Swank1!");
+        return ResponseEntity.ok("Username: c@sheffield.ac.uk Password: Swank1");
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<User> getUserById(@PathVariable Long id) {

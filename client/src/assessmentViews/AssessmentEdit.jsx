@@ -1,9 +1,8 @@
 import { useContext } from "react";
 import { Form, Button } from "react-bootstrap";
 import {Link} from "react-router-dom";
-import { AssessmentContext, AssessmentDispatchContext } from "../contexts/AssessmentContext.jsx";
 
-const AssessmentEdit = () => {
+const AssessmentEdit = ({ user, client }) => {
 	/**
 	 * This contains the forms for editing and adding assessments
 	 * 
@@ -15,12 +14,13 @@ const AssessmentEdit = () => {
 	 * @param {Function} update - Function that dispatchs add assessment if isNew is true.
 	 * @param {Function} deleteAss - Function that deletes the selected assessment. 
 	 */
-	const assessments = useContext(AssessmentContext);
-	const dispatch = useContext(AssessmentDispatchContext);
+
 	const isNew = window.location.pathname.includes("add");
 
+	const assessments = user.assessments;
 	const pathParts = window.location.pathname.split("/");
-	const assessment = assessments.filter((assess) => assess[0] === pathParts[pathParts.length - (isNew ? 1 : 2)]);
+	const index = isNew ? null : pathParts[pathParts.length - 1];
+	const assessment = client.getAll;
 	console.log(assessment);
 	const code = pathParts[2];
 	const index = isNew ? null : assessment[0][0];

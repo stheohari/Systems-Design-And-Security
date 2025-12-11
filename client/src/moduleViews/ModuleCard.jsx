@@ -4,13 +4,14 @@ import { ModuleContext } from "../contexts/ModuleContext.jsx";
 import { Link } from "react-router-dom";
 
 // card component for displaying module information on home view
-const ModuleCard = ({ code }) => {
+const ModuleCard = ({ client, user }) => {
 	/**
 	 * Card component that displays module information on home view. 
 	 * 
 	 * @param {Array} module - Contains the module retrieved using the module code.
 	 * 
 	 */
+	const code = window.location.pathname.split("/")[2];
 	const module = React.useContext(ModuleContext).find((mod) => mod[0] === code);
 
 	return (

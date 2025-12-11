@@ -71,6 +71,7 @@ body {
     margin-bottom: 1rem;
     border-radius: 15px;
     border: 2px solid #6E29A9;
+    padding-left: 1vw;
 }
 
 .arrow {
@@ -168,6 +169,13 @@ body {
     width: auto;
     height: 40vh;
     text-align: center;
+}
+
+.centerer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 /* (TODO):: IGNORE ERROR IF VISIBLE IT WORKS DON'T QUESTION */

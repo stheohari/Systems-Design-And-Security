@@ -10,9 +10,10 @@ import AssessmentView from "../assessmentViews/AssessmentView.jsx";
 import AssessmentEdit from "../assessmentViews/AssessmentEdit.jsx";
 import AboutUs from "../navbarViews/AboutUs.jsx";
 import Help from "../navbarViews/Help.jsx";
+import PasswordChangeForm from "../PasswordChangeForm.jsx";
 
 // Routes which can be accessed without authentication
-const UnauthedRoutes = ({ client }) => {
+const UnauthedRoutes = ({ client, user }) => {
 	return (
 		<Routes>
 			{/* TODO:: REMOVE BELOW ROUTES ONCE API AUTH WORKING */}
@@ -20,7 +21,7 @@ const UnauthedRoutes = ({ client }) => {
 
 			{/* Module View Routes - :code is module id/code */}
 			{/*<Route path={"module/add"} element={<ModuleEdit />} />*/}
-			<Route path={"module/add"} element={<AddModule />} />
+			<Route path={"module/add"} element={<AddModule client={client} user={user}/>} />
 
 			<Route path={"module/:code"} element={<ModuleView />} />
 			<Route path={"module/:code/edit"} element={<ModuleEdit />} />
@@ -29,6 +30,8 @@ const UnauthedRoutes = ({ client }) => {
 			<Route path={"module/:code/assessment/add"} element={<AssessmentEdit />} />
 			<Route path={"module/:code/assessment/:index"} element={<AssessmentView />} />
 			<Route path={"module/:code/assessment/:index/edit"} element={<AssessmentEdit />} />
+
+			<Route path={"change-password"} element={<PasswordChangeForm client={client} />} />
 
 			<Route path={"/about-us"} element={<AboutUs />}></Route>
 			<Route path={"/help"} element={<Help />}></Route>

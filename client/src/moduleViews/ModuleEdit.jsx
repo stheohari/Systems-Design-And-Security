@@ -1,8 +1,7 @@
-import { useContext } from "react";
-import { ModuleContext, ModuleDispatchContext } from "../contexts/ModuleContext.jsx";
 import { Form, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
-const ModuleEdit = () => {
+
+const ModuleEdit = ({ client, user }) => {
 	/**
 	 * This contains the edit and add views for modules. 
 	 * 
@@ -10,33 +9,25 @@ const ModuleEdit = () => {
 	 * @param {Function} dispatch - This contains the function to update modules.
 	 * @param {Function} update - This function dispatches adding or editing a module.
 	 */
-	const modules = useContext(ModuleContext);
-	const dispatch = useContext(ModuleDispatchContext);
 	const isNew = window.location.pathname.includes("add");
 
 	const update = () => {
 		if (isNew) {
-			dispatch(modules, {
-				type: "ADD_MODULE",
-				payload: {
-					code: document.getElementById("moduleCode")?.value,
-					title: document.getElementById("moduleTitle")?.value,
-					leadId: document.getElementById("moduleLeadId")?.value,
-					moderators: document.getElementById("moderators")?.value,
-				},
-			});
+			const data = {
+				code: document.getElementById("moduleCode").value,
+				title: document.getElementById("moduleTitle").value,
+				leadId: document.getElementById("moduleLeadId").value,
+				moderators: document.getElementById("moderators").value,
+			}
+			client.addModule(data)
 		} else {
-			const module = modules.find((mod) => mod[0] === window.location.pathname.split("/")[2]);
-			const code = module[0];
-			dispatch(modules, {
-				type: "EDIT_MODULE",
-				payload: {
-					code: code,
-					title: document.getElementById("moduleTitle")?.value || module[1],
-					leadId: document.getElementById("moduleLeadId")?.value || module[2],
-					moderators: document.getElementById("moderators")?.value || module[3],
-				},
-			});
+			const code = window.location.pathname.split("/")[2];
+			const data = {
+				title: document.getElementById("moduleTitle").value,
+				leadId: document.getElementById("moduleLeadId").value,
+				moderators: document.getElementById("moderators").value,
+			}
+			client.updateModule(code, data)
 		}
 	};
 

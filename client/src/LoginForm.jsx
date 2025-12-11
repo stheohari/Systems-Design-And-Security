@@ -42,7 +42,6 @@ const LoginForm = ({ client }) => {
 			{hasError && (
 				<Alert variant="danger">
 					Login failed. Please check your username and password and try again.
-					(under dev, may be api error)
 				</Alert>
 			)}
 			<Form.Group controlId="username">

@@ -7,9 +7,6 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 import AuthedRoutes from "./routes/AuthedRoutes.jsx";
 import UnauthedRoutes from "./routes/UnauthedRoutes.jsx";
-import { ModuleContext, ModuleDispatchContext } from "./contexts/ModuleContext.jsx";
-import { UserContext, UserDispatchContext } from "./contexts/UserContext.jsx";
-import { AssessmentContext, AssessmentDispatchContext } from "./contexts/AssessmentContext.jsx";
 
 const App = () => {
 	/**
@@ -26,94 +23,7 @@ const App = () => {
 	const [token, setToken] = useState("");
 	const [errorMessage, setErrorMessage] = useState("");
 
-
-	const dataUser = null;
-	const userReducer = (state, action) => {
-		switch (action.type) {
-			case "SET_USER":
-				return action.payload;
-			case "UPDATE_USER":
-				return { ...state, ...action.payload };
-			default:
-				return state;
-		}
-	}
-
-	const initialAssessments = [
-		["AS123", "CS101", "Assignment 1", "coursework", "2024-10-01", "completed"],
-		["AS456", "CS101", "Midterm Exam", "exam", "2024-11-15", "pending"],
-		["AS789", "CS101", "Final Project", "internal", "2024-12-20", "pending"],
-		["AS234", "MA202", "Problem Set 1", "coursework", "2024-10-05", "completed"],
-		["AS567", "MA202", "Final Exam", "exam", "2024-12-15", "pending"],
-		["AS345", "PH303", "Lab Report", "coursework", "2024-10-10", "completed"],
-		["AS678", "PH303", "Final Exam", "exam", "2024-12-18", "pending"],
-		["AS456", "EN404", "Essay 1", "coursework", "2024-10-12", "completed"],
-		["AS789", "EN404", "Final Paper", "coursework", "2024-12-22", "pending"],
-	];
-	const assessmentReducer = (state, action) => {
-		switch (action.type) {
-			case "SET_ASSESSMENTS":
-				return action.payload;
-			case "ADD_ASSESSMENT":
-				return [...state, action.payload];
-			case "UPDATE_ASSESSMENT":
-				return state.map((assess) => (assess[0] === action.payload[0] ? action.payload : assess));
-			case "REMOVE_ASSESSMENT":
-				return state.filter((assess) => assess[0] !== action.payload);
-			default:
-				return state;
-		}
-	};
-
-	const initialModules = [
-		[
-			"CS101",
-			"Introduction to Computer Science",
-			"Dr. Smith",
-			"Prof. Johnson",
-			initialAssessments.map((assess) => assess).filter((assess) => assess[1] === "CS101"),
-		],
-		[
-			"MA202",
-			"Advanced Mathematics",
-			"Dr. Brown",
-			"Dr. Davis",
-			initialAssessments.map((assess) => assess).filter((assess) => assess[1] === "MA202"),
-		],
-		[
-			"PH303",
-			"Physics III",
-			"Dr. Wilson",
-			"Prof. Taylor",
-			initialAssessments.map((assess) => assess).filter((assess) => assess[1] === "PH303"),
-		],
-		[
-			"EN404",
-			"English Literature",
-			"Dr. Moore",
-			"Prof. Anderson",
-			initialAssessments.map((assess) => assess).filter((assess) => assess[1] === "EN404"),
-		],
-	];
-	console.log(initialModules);
-	const moduleReducer = (state, action) => {
-		switch (action.type) {
-			case "SET_MODULES":
-				return action.payload;
-			case "ADD_MODULE":
-				return [...state, action.payload];
-			case "UPDATE_MODULE":
-				return state.map((mod) => (mod[0] === action.payload[0] ? action.payload : mod));
-			case "REMOVE_MODULE":
-				return state.filter((mod) => mod[0] !== action.payload);
-			default:
-				return state;
-		}
-	};
-
-	const [user, userDispatch] = useReducer(userReducer, dataUser)
-	const [modules, dispatch] = useReducer(moduleReducer, initialModules);
-	const [assessments, dispatchAssessments] = useReducer(assessmentReducer, initialAssessments);
+	const [user, setUser] = useState(() => {});
 
 	// handles unknown errors from api requests
 	const errorHandler = (error) => {
@@ -140,33 +50,29 @@ const App = () => {
 	// handles storing login data once api works
 	const loginHandler = ({ data }) => {
 		setToken(data.token);
-		userDispatch(user, { type: "SET_USER", payload: data.user });
+		setUser(data.user);
 		setErrorMessage("");
 		if (user.modules) {
-			dispatch({ type: "SET_MODULES", payload: data.user.modules });
+			localStorage.setItem("modules", JSON.stringify(client.getMyModules()));
 		}
 		nav("/");
 		localStorage.setItem("token", data.token);
 		localStorage.setItem("user", JSON.stringify(data.user));
 	};
 
-
+	const MODULE_URL = `${BASE_URL}/api/modules`;
+	const USER_URL = `${BASE_URL}/api/users`;
+	const EXAM_URL = `${BASE_URL}/api/exams`;
+	const COURSEWORK_URL = `${BASE_URL}/api/courseworks`;
+	const TEST_URL = `${BASE_URL}/api/tests`;
+	const EXTERNAL_EXAMINER_URL = `${BASE_URL}/api/external-examiner`;
 
 	// axios based auth handler
 	const client = {
-		getModule: (id) => authorisedRequest(`/modules/${id}`, "GET"),
-		signup: (data) =>
-			axios({
-				method: "POST",
-				url: `${BASE_URL}/auth/signup`,
-				data,
-			})
-				.then(loginHandler)
-				.catch(errorHandler),
 		login: (data) =>
 			axios({
 				method: "POST",
-				url: `${BASE_URL}/auth/login`,
+				url: `${BASE_URL}/api/auth/login`,
 				auth: data,
 			})
 				.then(loginHandler)
@@ -174,10 +80,65 @@ const App = () => {
 		addModule: (data) =>
 			axios({
 				method: "POST",
-				url: `${BASE_URL}/module`,
+				url: `${BASE_URL}/api/modules`,
 				auth:data,
 			})
 			    .catch(errorHandler),
+
+		// MODULE REQUESTS
+		getAllModules: () => authorisedRequest(`${MODULE_URL}`, "GET"),
+		getMyModules: () => authorisedRequest(`${MODULE_URL}/my-modules`, "GET"),
+		getModuleByCode: (moduleCode) => authorisedRequest(`${MODULE_URL}/${moduleCode}`, "GET"),
+		createModule: (data) => authorisedRequest(`${MODULE_URL}`, "POST", data),
+		updateModule: (moduleCode, data) => authorisedRequest(`${MODULE_URL}/${moduleCode}`, "PUT", data),
+		deleteModule: (moduleCode) => authorisedRequest(`${MODULE_URL}/${moduleCode}`, "DELETE"),
+		getAssessmentsForModule: (moduleCode) => authorisedRequest(`${MODULE_URL}/${moduleCode}/assessments`, "GET"),
+		getStaffForModule: (moduleCode) => authorisedRequest(`${MODULE_URL}/${moduleCode}/staff`, "GET"),
+
+		// COURSEWORK REQUESTS
+		getAllCourseworks: () => authorisedRequest(`${COURSEWORK_URL}`, "GET"),
+		getCourseworksByModule: (moduleCode) => authorisedRequest(`${COURSEWORK_URL}/module/${moduleCode}`, "GET"),
+		getCourseworkById: (courseworkId) => authorisedRequest(`${COURSEWORK_URL}/${courseworkId}`, "GET"),
+		createCoursework: (data) => authorisedRequest(`${COURSEWORK_URL}`, "POST", data),
+		updateCoursework: (courseworkId, data) => authorisedRequest(`${COURSEWORK_URL}/${courseworkId}`, "PUT", data),
+		deleteCoursework: (courseworkId) => authorisedRequest(`${COURSEWORK_URL}/${courseworkId}`, "DELETE"),
+
+		// EXAM REQUESTS
+		getAllExams: () => authorisedRequest(`${EXAM_URL}`, "GET"),
+		getExamsByModule: (moduleCode) => authorisedRequest(`${EXAM_URL}/module/${moduleCode}`, "GET"),
+		getExamById: (examId) => authorisedRequest(`${EXAM_URL}/${examId}`, "GET"),
+		createExam: (data) => authorisedRequest(`${EXAM_URL}`, "POST", data),
+		updateExam: (examId, data) => authorisedRequest(`${EXAM_URL}/${examId}`, "PUT", data),
+		deleteExam: (examId) => authorisedRequest(`${EXAM_URL}/${examId}`, "DELETE"),
+
+		// TEST REQUESTS
+		getAllTests: () => authorisedRequest(`${TEST_URL}`, "GET"),
+		getTestsByModule: (moduleCode) => authorisedRequest(`${TEST_URL}/module/${moduleCode}`, "GET"),
+		getTestById: (testId) => authorisedRequest(`${TEST_URL}/${testId}`, "GET"),
+		createTest: (data) => authorisedRequest(`${TEST_URL}`, "POST", data),
+		updateTest: (testId, data) => authorisedRequest(`${TEST_URL}/${testId}`, "PUT", data),
+		deleteTest: (testId) => authorisedRequest(`${TEST_URL}/${testId}`, "DELETE"),
+
+		// USER REQUESTS
+		getUserById: (userId) => authorisedRequest(`${USER_URL}/${userId}`, "GET"),
+		updateUser: (userId, data) => authorisedRequest(`${USER_URL}/${userId}`, "PUT", data),
+		createUser: (data) => authorisedRequest(`${USER_URL}`, "POST", data),
+		deleteUser: (userId) => authorisedRequest(`${USER_URL}/${userId}`, "DELETE"),
+		changePassword: (userId, data) => authorisedRequest(`${USER_URL}/${userId}/change-password`, "PUT", data),
+
+		// EXTERNAL EXAMINER REQUESTS
+		getExamsForExternalExaminer: (examinerId) => authorisedRequest(`${EXTERNAL_EXAMINER_URL}/${examinerId}/exams`, "GET"),
+		submitFeedback: (examinerId, examId, data) => authorisedRequest(`${EXTERNAL_EXAMINER_URL}/${examinerId}/exams/${examId}/feedback`, "POST", data),
+		getFeedbackForExam: (examinerId, examId) => authorisedRequest(`${EXTERNAL_EXAMINER_URL}/${examinerId}/exams/${examId}/feedback`, "GET"),
+
+		// ASSESSMENT STATE REQUESTS
+		getCurrentState: (assessmentId) => authorisedRequest(`/api/assessments/${assessmentId}/state`, "GET"),
+		progressAssessmentState: (assessmentId, data) => authorisedRequest(`/api/assessments/${assessmentId}/progress`, "POST", data),
+		getStateHistory: (assessmentId) => authorisedRequest(`/api/assessments/${assessmentId}/history`, "GET"),
+
+		getAllAssessments: () => {
+			return (client.getAllCourseworks).concat(client.getAllExams).concat(client.getAllTests);
+		},
 	};
 
 	const nav = useNavigate();
@@ -254,6 +215,19 @@ const App = () => {
 						</Link>
 
 						{user && (
+							<Link
+								className={"dropdown-btn"}
+								style={{marginLeft: "auto", textDecoration: "none", borderRadius: "12px"}}
+								to={"/change-password"}
+							>
+
+								<Button variant={"flat"} className={"ddb"} type="button" /*disabled={token === ""}*/>
+									Change Password
+								</Button>
+							</Link>
+						)}
+
+						{user && (
 							<Link to={"/"}
 								  className={"dropdown-btn"}
 								  style={{textDecoration: "none", borderRadius: "12px"}}
@@ -279,27 +253,12 @@ const App = () => {
 				</Alert>
 			)}
 
-			{/* User Context allows passing user data through stack without needing props */}
-			<UserContext value={user}>
-				<UserDispatchContext value={userReducer}>
-					{/* Module Context allows passing modules through stack without needing props */}
-					<ModuleContext value={modules}>
-						{/* Module Dispatch Context allows passing module edit functions through stack without needing props */}
-						<ModuleDispatchContext value={moduleReducer}>
-							<AssessmentContext value={assessments}>
-								<AssessmentDispatchContext value={dispatchAssessments}>
-									{/* Checks whether to use authenticated routes or not */}
-									{token === "" ? (
-										<UnauthedRoutes client={client} />
-									) : (
-										<AuthedRoutes user={user} client={client} logout={logout} />
-									)}
-								</AssessmentDispatchContext>
-							</AssessmentContext>
-						</ModuleDispatchContext>
-					</ModuleContext>
-				</UserDispatchContext>
-			</UserContext>
+			{/* Checks whether to use authenticated routes or not */}
+			{token === "" ? (
+				<UnauthedRoutes client={client} />
+			) : (
+				<AuthedRoutes user={user} client={client} logout={logout} />
+			)}
 		</Container>
 	);
 };

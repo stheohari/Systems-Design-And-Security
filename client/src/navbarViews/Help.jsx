@@ -1,4 +1,5 @@
 import React from "react";
+import {Card, Form} from "react-bootstrap";
 
 export default function Help() {
     /**
@@ -8,8 +9,7 @@ export default function Help() {
     return (
         <div className={"content"}>
             <h1>Help</h1>
-            <div 
-                className="card" 
+            <Card
                 style={{
                     height: "auto", 
                     marginBottom: "1rem", 
@@ -31,12 +31,14 @@ export default function Help() {
                         the boxes below.
                     </p>
                 </div>
-
-                <div className="card">
+            </Card>
+            <div style={{display: "flex", justifyContent: "center"}}>
+                <Card style={{width: "fit-content", padding: "2%", display: "flex", flexDirection: "column"}}>
                     <h2 className="card-title">Submit a help request</h2>
-                
+
                     <HelpForm />
-                </div>
+
+                </Card>
             </div>
         </div>
     )
@@ -68,12 +70,14 @@ function HelpForm() {
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <Form onSubmit={handleSubmit} className={"centerer"}>
             <div>
                 <label>Name: </label>
                 <input 
                     type = "text"
                     name = "name"
+                    className={"ins"}
+                    style={{marginLeft: "1vw"}}
                     value = {formData.name}
                     onChange = {handleChange}
                     placeholder = "Enter your name here"
@@ -86,6 +90,8 @@ function HelpForm() {
                 <input
                     type = "email"
                     name = "email"
+                    className={"ins"}
+                    style={{marginLeft: "1vw"}}
                     value = {formData.email}
                     onChange = {handleChange}
                     placeholder="Enter your email here"
@@ -103,10 +109,12 @@ function HelpForm() {
                 <textarea 
                     id = "helpRequest"
                     name = "message"
+                    className={"ins"}
+                    style={{marginTop: "1vh"}}
                     value = {formData.message}
                     onChange = {handleChange}
                     rows = "5"
-                    cols = "40"
+                    cols = "100"
                     maxLength= "200"
                     placeholder = "Provide details of your help request here"
                 />
@@ -119,6 +127,6 @@ function HelpForm() {
             >
                 Submit
             </button>
-        </form>
+        </Form>
     );
 }

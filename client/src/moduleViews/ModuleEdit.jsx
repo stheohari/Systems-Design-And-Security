@@ -1,7 +1,7 @@
 import { Form, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
-const ModuleEdit = ({ client, user }) => {
+const ModuleEdit = ({ client }) => {
 	/**
 	 * This contains the edit and add views for modules. 
 	 * 

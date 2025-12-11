@@ -1,9 +1,7 @@
-import { useContext } from "react";
-import { ModuleContext } from "../contexts/ModuleContext.jsx";
 import { Button, Card, Table } from "react-bootstrap";
 import { useParams, Link } from "react-router-dom";
 
-const ModuleView = () => {
+const ModuleView = ({ client }) => {
 	/**
 	 * This contains the code for the module view 
 	 * 
@@ -13,11 +11,10 @@ const ModuleView = () => {
 	 * title, module lead and moderators. 
 	 */
 	const code = useParams().code;
-	// const user = useContext(UserContext)
-	const module = useContext(ModuleContext).find((mod) => mod[0] === code);
-	console.log(module[4]);
+	const module = client.getModuleByCode(code)
+	console.log(module.moduleTitle);
 
-	const moduleDesc = module[1] + " led by " + module[2] + ", moderated by " + module[3] + ".";
+	const moduleDesc = module.moduleTitle + " led by " + module.moduleLead + ", moderated by " + module.moderator + ".";
 
 	return (
 		<div className={"content module-view"} style={{ display: "flex", flexDirection: "column" }}>

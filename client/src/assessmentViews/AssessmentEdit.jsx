@@ -1,4 +1,3 @@
-import { useContext } from "react";
 import { Form, Button } from "react-bootstrap";
 import {Link} from "react-router-dom";
 
@@ -23,7 +22,6 @@ const AssessmentEdit = ({ user, client }) => {
 	const assessment = client.getAll;
 	console.log(assessment);
 	const code = pathParts[2];
-	const index = isNew ? null : assessment[0][0];
 
 	const update = () => {
 		if (isNew) {

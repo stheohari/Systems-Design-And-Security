@@ -1,8 +1,6 @@
 import { useContext } from "react";
-import { AssessmentContext } from "../contexts/AssessmentContext.jsx";
 import {Button, Card, Form, FormLabel, FormText, Table} from "react-bootstrap";
 import { Link } from "react-router-dom";
-import InputGroupText from "react-bootstrap/InputGroupText";
 
 const AssessmentView = () => {
 	/**

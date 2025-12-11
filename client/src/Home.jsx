@@ -1,14 +1,14 @@
 import ModuleCard from "./moduleViews/ModuleCard.jsx";
-import { useContext } from "react";
-import { ModuleContext } from "./contexts/ModuleContext.jsx";
 
 // component for home view
-const Home = () => {
+const Home = ({ client }) => {
 	/**
 	 * This component contains the home view. The amount of modules seen should vary by role. 
 	 * @param {Array} module - contains the module context. 
 	 */
-	const modules = useContext(ModuleContext);
+
+	const modules = client.getMyModules();
+	console.log(modules);
 
 	return (
 		<div className={"content"}>
@@ -21,9 +21,9 @@ const Home = () => {
 					flexWrap: "wrap",
 				}}
 			>
-				{modules.map(function (module) {
-					return <ModuleCard key={module[0]} code={module[0]} />;
-				})}
+				{modules.map((module) => (
+					<ModuleCard key={module.code} client={client} />
+				))}
 			</div>
 		</div>
 	);

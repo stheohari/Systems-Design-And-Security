@@ -1,4 +1,4 @@
-import { useEffect, useState, useReducer } from "react";
+import { useEffect, useState } from "react";
 
 import {Alert, Container, Navbar, Button, Image, FormSelect} from "react-bootstrap";
 import { Link, useLocation, useNavigate } from "react-router-dom";

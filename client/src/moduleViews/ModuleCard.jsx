@@ -1,10 +1,9 @@
 import React from "react";
 import { Card, Button } from "react-bootstrap";
-import { ModuleContext } from "../contexts/ModuleContext.jsx";
 import { Link } from "react-router-dom";
 
 // card component for displaying module information on home view
-const ModuleCard = ({ client, user }) => {
+const ModuleCard = ({ client }) => {
 	/**
 	 * Card component that displays module information on home view. 
 	 * 
@@ -12,7 +11,7 @@ const ModuleCard = ({ client, user }) => {
 	 * 
 	 */
 	const code = window.location.pathname.split("/")[2];
-	const module = React.useContext(ModuleContext).find((mod) => mod[0] === code);
+	const module = client.getMyModules.where(m => m.code === code);
 
 	return (
 		<Card

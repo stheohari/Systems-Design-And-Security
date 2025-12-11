@@ -1,10 +1,10 @@
-package com.team26.project.domain;
-
-import java.io.Serializable;
-import java.util.Objects;
+package com.team26.project.domain.composite_keys;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+
+import java.io.Serializable;
+import java.util.Objects;
 
 @Embeddable
 public class ModuleStaffKey implements Serializable {
@@ -45,8 +45,7 @@ public class ModuleStaffKey implements Serializable {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof ModuleStaffKey)) return false;
-        ModuleStaffKey that = (ModuleStaffKey) o;
+        if (!(o instanceof ModuleStaffKey that)) return false;
         return Objects.equals(userId, that.userId) &&
                Objects.equals(moduleCode, that.moduleCode);
     }

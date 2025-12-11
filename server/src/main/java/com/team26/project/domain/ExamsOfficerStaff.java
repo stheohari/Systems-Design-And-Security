@@ -1,0 +1,48 @@
+package com.team26.project.domain;
+
+import com.team26.project.domain.composite_keys.ModuleStaffKey;
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="exams_officer_staff")
+public class ExamsOfficerStaff {
+    @EmbeddedId
+    private ModuleStaffKey id;
+
+    @ManyToOne
+    @MapsId("userId")
+    @JoinColumn(name ="user_id")
+    private User user;
+
+    @ManyToOne
+    @MapsId("moduleCode")
+    @JoinColumn(name = "module_code")
+    private Module module;
+
+
+    //Getters and Setters
+
+    public ModuleStaffKey getId() {
+        return id;
+    }
+
+    public void setId(ModuleStaffKey id) {
+        this.id = id;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Module getModule() {
+        return module;
+    }
+
+    public void setModule(Module module) {
+        this.module = module;
+    }
+}

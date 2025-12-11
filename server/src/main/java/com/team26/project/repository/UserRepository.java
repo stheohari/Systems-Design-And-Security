@@ -1,12 +1,9 @@
 package com.team26.project.repository;
 
-import java.util.List;
-import java.util.Optional;
-
+import com.team26.project.domain.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.team26.project.domain.User;
-import com.team26.project.enums.UserRoles;
+import java.util.Optional;
 
 /**
  * Repository interface for managing {@link User} entities.
@@ -17,13 +14,7 @@ import com.team26.project.enums.UserRoles;
  */
 
 public interface UserRepository extends JpaRepository <User, Long>{
-    /**
-     * Finds all users with the specified role.
-     * 
-     * @param role the user role to filter by
-     * @return a list of users with the given role
-     */
-    List<User> findByRole(UserRoles role);
+
 
     /**
      * Finds a user by their email address
@@ -32,4 +23,5 @@ public interface UserRepository extends JpaRepository <User, Long>{
      * @return
      */
     Optional<User> findByEmail(String email);
+
 }

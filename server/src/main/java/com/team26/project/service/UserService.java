@@ -1,16 +1,16 @@
 package com.team26.project.service;
 
-import java.util.List;
-
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
-
+import com.team26.project.domain.SecurityUser;
 import com.team26.project.domain.User;
+import com.team26.project.dto.UserCreationRequestDTO;
+import com.team26.project.dto.UserCreationResponseDTO;
 import com.team26.project.enums.UserRoles;
 import com.team26.project.repository.UserRepository;
-
 import jakarta.transaction.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Implementation of UserService class.
@@ -27,57 +27,47 @@ public class UserService {
 
     private final UserRepository userRepository;
     private static final String USER_NOT_FOUND = "user not found";
+    private final PasswordEncoder passwordEncoder;
+    private final TokenService tokenService;
+    private final UserRoleService userRoleService;
+    private final CustomUserDetailsService customUserDetailsService;
 
-    public UserService(UserRepository userRepository){
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, TokenService tokenService, UserRoleService userRoleService, CustomUserDetailsService customUserDetailsService) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.tokenService = tokenService;
+        this.userRoleService = userRoleService;
+        this.customUserDetailsService = customUserDetailsService;
     }
 
-    //Create User
 
-    public User createUser(User newUser){
+    public UserCreationResponseDTO createUser(UserCreationRequestDTO signupDTO){
 
-         if (newUser.getEmail() == null || newUser.getEmail().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email is required");
+        User newUser = new User();
+        newUser.setEmail(signupDTO.getEmail().toLowerCase());
+        String dummyPassword = generateDummyPass(8);
+        newUser.setPassword(passwordEncoder.encode(dummyPassword));
+        newUser.setName(signupDTO.getName());
+        UserRoles role = UserRoles.valueOf(signupDTO.getRole());
+        if (!(role == UserRoles.TEACHING_SUPPORT || role == UserRoles.AUTHENTICATED_USER || role == UserRoles.EXAMS_OFFICER)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not a valid role to create a role");
         }
-        if (newUser.getPassword() == null || newUser.getPassword().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password is required");
-        }
-        if (newUser.getName() == null || newUser.getName().isBlank()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Name is required");
-        }
-
         //check if email is not already used
-        userRepository.findByEmail(newUser.getEmail()).ifPresent(existing -> {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already in use");
+        userRepository.findByEmail(signupDTO.getEmail()).ifPresent(existing -> {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email already in use");
         });
 
-
-        return userRepository.save(newUser);
+        userRepository.save(newUser);
+        SecurityUser securityUser = (SecurityUser) customUserDetailsService.loadUserByUsername(newUser.getEmail());
+        return new UserCreationResponseDTO(tokenService.generateToken(securityUser.getAuthorities(), newUser.getEmail()), dummyPassword);
     }
 
 
-    public List<User> getUsers(){
-        return userRepository.findAll();
-    }
 
     public User getUser(Long id){
         return userRepository.findById(id)
                  .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, USER_NOT_FOUND));
     }
-
-    public List<User> getUserByRole(UserRoles role){
-        return userRepository.findByRole(role);
-    }
-
-    public User getUserByEmail(String email) {
-     return userRepository.findByEmail(email)
-         .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
-    }
-    
-    public UserRoles getUserRole(Long userId) {
-      return getUser(userId).getRole();
-    }
-
 
     public User updateUser(User updatedUser, Long id) {
         User storedUser = getUser(id);
@@ -88,10 +78,7 @@ public class UserService {
         if (updatedUser.getEmail() != null && !updatedUser.getEmail().isBlank()) {
             storedUser.setEmail(updatedUser.getEmail());
         }
-        
-        if (updatedUser.getRole() != null) {
-            storedUser.setRole(updatedUser.getRole());
-        }
+
 
         return userRepository.save(storedUser);
     }
@@ -99,11 +86,7 @@ public class UserService {
     public void deleteUser(Long userId) {
         User user = getUser(userId);
 
-        //exams officer users should not be deletable
-        if (user.getRole() == UserRoles.EXAMS_OFFICER) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Users with the exams officer role cannot be deleted");
-        }
+        //TODO exams officers cannot be deleted
 
         userRepository.delete(user);
     }
@@ -126,6 +109,18 @@ public class UserService {
         }
         user.setPassword(newPassword);
         userRepository.save(user);
+    }
+
+
+
+    private String generateDummyPass(int length) {
+        String possibleChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz234567890";
+        StringBuilder sb = new StringBuilder(length);
+        for (int i = 0; i < length; i++) {
+            int index  = (int) (Math.random() * possibleChars.length());
+            sb.append(possibleChars.charAt(index));
+        }
+        return sb.toString();
     }
 
 

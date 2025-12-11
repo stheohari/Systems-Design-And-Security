@@ -6,6 +6,7 @@ import com.team26.project.dto.UserCreationRequestDTO;
 import com.team26.project.dto.UserCreationResponseDTO;
 import com.team26.project.enums.UserRoles;
 import com.team26.project.repository.UserRepository;
+import com.team26.project.stores.TokenRefreshStore;
 import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -40,8 +41,9 @@ public class UserService {
     private final TokenService tokenService;
     private final UserRoleService userRoleService;
     private final CustomUserDetailsService customUserDetailsService;
+    private final TokenRefreshStore tokenRefreshStore;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, TokenService tokenService, UserRoleService userRoleService, CustomUserDetailsService customUserDetailsService) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, TokenService tokenService, UserRoleService userRoleService, CustomUserDetailsService customUserDetailsService, TokenRefreshStore tokenRefreshStore) {
 
 
         /**
@@ -54,7 +56,8 @@ public class UserService {
             this.tokenService = tokenService;
             this.userRoleService = userRoleService;
             this.customUserDetailsService = customUserDetailsService;
-        }
+        this.tokenRefreshStore = tokenRefreshStore;
+    }
 
         /**
          * Creates and persists a new User
@@ -130,8 +133,10 @@ public class UserService {
         public void deleteUser (Long userId){
             User user = getUser(userId);
 
-            //TODO exams officers cannot be deleted
-
+            if (userRoleService.isExamsOfficer(user)) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Cannot delete an exams officer");
+            }
+            tokenRefreshStore.flagUserForRefresh(user.getEmail());
             userRepository.delete(user);
         }
 
@@ -146,10 +151,10 @@ public class UserService {
          */
         public void changePassword (Long userId, String currentPassword, String newPassword){
             User user = getUser(userId);
-            if (!user.getPassword().equals(currentPassword)) {
-                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Current password is incorrect");
+            if (!user.getPassword().equals(passwordEncoder.encode(currentPassword))) {
+                throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Incorrect password");
             }
-            user.setPassword(newPassword);
+            user.setPassword(passwordEncoder.encode(newPassword));
             userRepository.save(user);
         }
 

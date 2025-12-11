@@ -7,7 +7,7 @@ import com.team26.project.domain.User;
 import com.team26.project.domain.composite_keys.ModuleStaffKey;
 import com.team26.project.dto.CsvImportResult;
 import com.team26.project.enums.AssessmentType;
-import com.team26.project.enums.ModuleRole;
+import com.team26.project.enums.UserRoles;
 import com.team26.project.repository.AssessmentRepository;
 import com.team26.project.repository.ModuleRepository;
 import com.team26.project.repository.ModuleStaffRepository;
@@ -229,7 +229,7 @@ public class CsvImportService {
               moduleStaff.setId(key);
               moduleStaff.setUser(staff);
               moduleStaff.setModule(module);
-              moduleStaff.setRole(ModuleRole.SETTER.name());
+              moduleStaff.setRole(UserRoles.SETTER.name());
               moduleStaffRepository.save(moduleStaff);
             }
           }

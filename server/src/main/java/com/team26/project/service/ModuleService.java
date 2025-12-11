@@ -83,6 +83,10 @@ public class ModuleService {
         return moduleRepository.findAll();
     }
 
+    public List<Module> getModulesById(Long id) {
+        return moduleStaffRepository.findAllModuleById_UserId(id);
+    }
+
     /**
      * Retrieves a specific {@link Module} by its code.
      *
@@ -155,7 +159,7 @@ public class ModuleService {
     }
 
     public List<User> getStaff(String moduleCode) {
-        return moduleStaffRepository.getByModuleCode(moduleCode);
+        return moduleStaffRepository.findAllByModuleCode(moduleCode);
     }
 
     /**

@@ -1,5 +1,6 @@
 package com.team26.project.repository;
 
+import com.team26.project.domain.Module;
 import com.team26.project.domain.ModuleStaff;
 import com.team26.project.domain.User;
 import com.team26.project.domain.composite_keys.ModuleStaffKey;
@@ -13,5 +14,7 @@ public interface ModuleStaffRepository extends JpaRepository< ModuleStaff, Modul
 
     boolean existsByUser(User user);
 
-    List<User> getByModuleCode(String moduleCode);
+    List<User> findAllByModuleCode(String moduleCode);
+
+    List<Module> findAllModuleById_UserId(Long id);
 }

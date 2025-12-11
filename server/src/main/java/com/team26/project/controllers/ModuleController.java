@@ -4,12 +4,17 @@ import com.team26.project.domain.Assessment;
 import com.team26.project.domain.Module;
 import com.team26.project.domain.User;
 import com.team26.project.dto.ModuleCreationRequestDTO;
+import com.team26.project.repository.UserRepository;
 import com.team26.project.service.AssessmentService;
+import com.team26.project.service.ExternalExaminerService;
 import com.team26.project.service.ModuleService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Stream;
 
 @RestController
 @RequestMapping("/api/modules")
@@ -17,16 +22,28 @@ public class ModuleController {
 
     private final ModuleService moduleService;
     private final AssessmentService assessmentService;
+    private final UserRepository userRepository;
+    private final ExternalExaminerService externalExaminerService;
 
     public ModuleController(ModuleService moduleService,
-                           AssessmentService assessmentService) {
+                            AssessmentService assessmentService, UserRepository userRepository, ExternalExaminerService externalExaminerService) {
         this.moduleService = moduleService;
         this.assessmentService = assessmentService;
+        this.userRepository = userRepository;
+        this.externalExaminerService = externalExaminerService;
     }
 
     @GetMapping
     public ResponseEntity<List<Module>> getAllModules() {
         return ResponseEntity.ok(moduleService.getModules());
+    }
+
+
+    @GetMapping("/my_modules")
+    public ResponseEntity<List<Module>> getMyModules(@PathVariable Long id) {
+        Optional<User> user = userRepository.findByEmail(SecurityContextHolder.getContext().getAuthentication().getName());
+        List<Module> modules = Stream.concat(moduleService.getModulesById(user.get().getId()).stream(), externalExaminerService.getModulesById(user.get().getId()).stream()).toList();
+        return ResponseEntity.ok(modules);
     }
 
     @GetMapping("/{code}")

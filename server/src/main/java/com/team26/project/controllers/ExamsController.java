@@ -5,6 +5,7 @@ import com.team26.project.dto.AssessmentDTO;
 import com.team26.project.service.AssessmentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -56,7 +57,8 @@ public class ExamsController {
     private boolean isExam(Assessment a) {
         return "EXAM".equalsIgnoreCase(a.getType());
     }
-
+    @PreAuthorize("hasRole('ROLE_MODULE_LEADER') or hasRole('ROLE_EXAMS_OFFICER')")
+    //to do
     @GetMapping
     public ResponseEntity<List<AssessmentDTO>> getAllExams() {
         List<AssessmentDTO> exams = assessmentService.getAllAssessments().stream()
@@ -66,7 +68,8 @@ public class ExamsController {
 
         return ResponseEntity.ok(exams);
     }
-
+    @PreAuthorize("hasRole('ROLE_MODULE_LEADER') or hasRole('ROLE_EXAMS_OFFICER')")
+    //to do
     @GetMapping("/module/{moduleCode}")
     public ResponseEntity<List<AssessmentDTO>> getExamsByModule(@PathVariable String moduleCode) {
         List<AssessmentDTO> exams = assessmentService.getAssessmentsByModuleCode(moduleCode).stream()
@@ -76,7 +79,8 @@ public class ExamsController {
 
         return ResponseEntity.ok(exams);
     }
-
+    @PreAuthorize("hasRole('ROLE_MODULE_LEADER') or hasRole('ROLE_EXAMS_OFFICER')")
+    //to do
     @GetMapping("/{id}")
     public ResponseEntity<AssessmentDTO> getExamById(@PathVariable Long id) {
         Assessment assessment = assessmentService.getAssessmentById(id);
@@ -87,7 +91,8 @@ public class ExamsController {
 
         return ResponseEntity.ok(toDto(assessment));
     }
-
+    @PreAuthorize("hasRole('ROLE_MODULE_LEADER') or hasRole('ROLE_EXAMS_OFFICER')")
+   //to do
     @PostMapping
     public ResponseEntity<AssessmentDTO> createExam(@RequestBody AssessmentDTO assessmentDTO) {
         assessmentDTO.setType("EXAM"); // force exam type
@@ -110,7 +115,8 @@ public class ExamsController {
 
         return ResponseEntity.ok(toDto(updated));
     }
-
+    @PreAuthorize("hasRole('ROLE_MODULE_LEADER') or hasRole('ROLE_EXAMS_OFFICER')")
+    //to do
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteExam(@PathVariable Long id) {
         Assessment existing = assessmentService.getAssessmentById(id);

@@ -61,7 +61,7 @@ const LoginForm = ({ client }) => {
 					placeholder="Enter your password"
 				/>
 			</Form.Group>
-			<Button className="mt-2" variant="flat" type="submit">
+			<Button variant="flat" type="submit" style={{marginTop: "2vh"}}>
 				Submit
 			</Button>
 		</Form>

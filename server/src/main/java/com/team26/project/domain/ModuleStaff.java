@@ -20,6 +20,7 @@ public class ModuleStaff {
     @JoinColumn(name = "module_code")
     private Module module;
 
+    private String role;
 
     //Getters and Setters
     
@@ -45,6 +46,14 @@ public class ModuleStaff {
 
     public void setModule(Module module) {
         this.module = module;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 
 }

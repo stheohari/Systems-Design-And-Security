@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @RestController
+@CrossOrigin("http://localhost:8080")
 @RequestMapping("/api/exams")
 public class ExamsController {
 

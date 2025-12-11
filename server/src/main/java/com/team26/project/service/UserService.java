@@ -77,6 +77,7 @@ public class UserService {
             if (!(role == UserRoles.TEACHING_SUPPORT || role == UserRoles.AUTHENTICATED_USER || role == UserRoles.EXAMS_OFFICER)) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Not a valid role to create a role");
             }
+
             //check if email is not already used
             userRepository.findByEmail(signupDTO.getEmail()).ifPresent(existing -> {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email already in use");

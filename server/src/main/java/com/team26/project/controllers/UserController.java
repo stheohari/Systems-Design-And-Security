@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@CrossOrigin("http://localhost:8080")
 @RequestMapping("/api/users")
 public class UserController {
     private final UserService userService;

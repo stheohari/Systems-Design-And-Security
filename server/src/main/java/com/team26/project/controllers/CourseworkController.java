@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 
 
 @RestController
+@CrossOrigin("http://localhost:8080")
 @RequestMapping("/api/courseworks")
 public class CourseworkController {
     private final AssessmentService assessmentService;

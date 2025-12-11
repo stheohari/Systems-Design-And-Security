@@ -17,6 +17,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 @RestController
+@CrossOrigin("http://localhost:8080")
 @RequestMapping("/api/modules")
 public class ModuleController {
 

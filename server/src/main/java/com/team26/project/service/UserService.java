@@ -130,7 +130,10 @@ public class UserService {
         public void deleteUser (Long userId){
             User user = getUser(userId);
 
-            //TODO exams officers cannot be deleted
+            // the exam officer can not be deleted
+            if (userRoleService.isExamsOfficer(user)){
+                throw new ResponseStatusException( HttpStatus.BAD_REQUEST, "User with the exams officer role cannot be delted");
+            }
 
             userRepository.delete(user);
         }

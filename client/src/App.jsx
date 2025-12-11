@@ -5,10 +5,10 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-import AuthedRoutes from "./AuthedRoutes.jsx";
-import UnauthedRoutes from "./UnauthedRoutes.jsx";
+import AuthedRoutes from "./routes/AuthedRoutes.jsx";
+import UnauthedRoutes from "./routes/UnauthedRoutes.jsx";
 import { ModuleContext, ModuleDispatchContext } from "./contexts/ModuleContext.jsx";
-import { UserContext } from "./contexts/UserContext.jsx";
+import { UserContext, UserDispatchContext } from "./contexts/UserContext.jsx";
 import { AssessmentContext, AssessmentDispatchContext } from "./contexts/AssessmentContext.jsx";
 
 const App = () => {
@@ -24,8 +24,20 @@ const App = () => {
 	 * 
 	 */
 	const [token, setToken] = useState("");
-	const [user, setUser] = useState({});
 	const [errorMessage, setErrorMessage] = useState("");
+
+
+	const dataUser = null;
+	const userReducer = (state, action) => {
+		switch (action.type) {
+			case "SET_USER":
+				return action.payload;
+			case "UPDATE_USER":
+				return { ...state, ...action.payload };
+			default:
+				return state;
+		}
+	}
 
 	const initialAssessments = [
 		["AS123", "CS101", "Assignment 1", "coursework", "2024-10-01", "completed"],
@@ -99,6 +111,7 @@ const App = () => {
 		}
 	};
 
+	const [user, userDispatch] = useReducer(userReducer, dataUser)
 	const [modules, dispatch] = useReducer(moduleReducer, initialModules);
 	const [assessments, dispatchAssessments] = useReducer(assessmentReducer, initialAssessments);
 
@@ -127,7 +140,7 @@ const App = () => {
 	// handles storing login data once api works
 	const loginHandler = ({ data }) => {
 		setToken(data.token);
-		setUser(data.user);
+		userDispatch(user, { type: "SET_USER", payload: data.user });
 		setErrorMessage("");
 		if (user.modules) {
 			dispatch({ type: "SET_MODULES", payload: data.user.modules });
@@ -137,14 +150,11 @@ const App = () => {
 		localStorage.setItem("user", JSON.stringify(data.user));
 	};
 
-	useEffect(() => {
-		setToken(localStorage.getItem("token") ?? "");
-		setUser(JSON.parse(localStorage.getItem("user") ?? "{}"));
-	}, []);
+
 
 	// axios based auth handler
 	const client = {
-		getModules: (id) => authorisedRequest(`/modules/${id}`, "GET"),
+		getModule: (id) => authorisedRequest(`/modules/${id}`, "GET"),
 		signup: (data) =>
 			axios({
 				method: "POST",
@@ -186,10 +196,6 @@ const App = () => {
 		nav("/");
 	};
 
-	// const addModule = () => {
-	// 	nav("/");
-	// };
-
 	return (
 		<Container>
 			{/* custom styles file */}
@@ -210,16 +216,16 @@ const App = () => {
 					<h2 style={{ marginBottom: "0", marginTop: "0" }}>Assessment Progress Tracker</h2>
 				</Link>
 
-				{/*{ user && user.role === "module-lead" && ( */}
+				{ user && user.role === "module-lead" && (
 				<Link
-					style={{ marginLeft: "auto", textDecoration: "none", borderRadius: "12px", marginRight: "2vw" }}
+					style={{ marginLeft: "12vw", textDecoration: "none", borderRadius: "12px", marginRight: "12vw" }}
 					to={"module/add"}
 				>
 					<Button variant={"flat"} type={"button"}>
 						Add Module
 					</Button>
 				</Link>
-				{/* ) */}
+				 )}
 
 				<div className={"dropdown opt-drop"}>
 					<p style={{justifySelf: "center", margin: 0}}>Options</p>
@@ -231,7 +237,7 @@ const App = () => {
 							to={"/about-us"}
 						>
 
-							<Button variant={"flat"} className={"ddb"} type="button" /*disabled={token === ""}*/>
+							<Button variant={"flat"} className={"ddb"} type="button">
 								About Us
 							</Button>
 						</Link>
@@ -247,21 +253,21 @@ const App = () => {
 							</Button>
 						</Link>
 
-						{/* user && ( */}
-						<Link to={"/"}
-							  className={"dropdown-btn"}
-							  style={{textDecoration: "none", borderRadius: "12px"}}
-						>
-							<Button
-								variant={"flat"}
-								className={"ddb"}
-								onClick={logout}
-								disabled={token === ""}
+						{user && (
+							<Link to={"/"}
+								  className={"dropdown-btn"}
+								  style={{textDecoration: "none", borderRadius: "12px"}}
 							>
-								Logout
-							</Button>
-						</Link>
-						{/*)}*/}
+								<Button
+									variant={"flat"}
+									className={"ddb"}
+									onClick={logout}
+									disabled={token === ""}
+								>
+									Logout
+								</Button>
+							</Link>
+						)}
 					</div>
 				</div>
 			</Navbar>
@@ -275,22 +281,24 @@ const App = () => {
 
 			{/* User Context allows passing user data through stack without needing props */}
 			<UserContext value={user}>
-				{/* Module Context allows passing modules through stack without needing props */}
-				<ModuleContext value={modules}>
-					{/* Module Dispatch Context allows passing module edit functions through stack without needing props */}
-					<ModuleDispatchContext value={moduleReducer}>
-						<AssessmentContext value={assessments}>
-							<AssessmentDispatchContext value={dispatchAssessments}>
-								{/* Checks whether to use authenticated routes or not */}
-								{token === "" ? (
-									<UnauthedRoutes client={client} module={null} />
-								) : (
-									<AuthedRoutes user={user} client={client} logout={logout} />
-								)}
-							</AssessmentDispatchContext>
-						</AssessmentContext>
-					</ModuleDispatchContext>
-				</ModuleContext>
+				<UserDispatchContext value={userReducer}>
+					{/* Module Context allows passing modules through stack without needing props */}
+					<ModuleContext value={modules}>
+						{/* Module Dispatch Context allows passing module edit functions through stack without needing props */}
+						<ModuleDispatchContext value={moduleReducer}>
+							<AssessmentContext value={assessments}>
+								<AssessmentDispatchContext value={dispatchAssessments}>
+									{/* Checks whether to use authenticated routes or not */}
+									{token === "" ? (
+										<UnauthedRoutes client={client} />
+									) : (
+										<AuthedRoutes user={user} client={client} logout={logout} />
+									)}
+								</AssessmentDispatchContext>
+							</AssessmentContext>
+						</ModuleDispatchContext>
+					</ModuleContext>
+				</UserDispatchContext>
 			</UserContext>
 		</Container>
 	);

@@ -24,22 +24,6 @@ const AssessmentView = () => {
 	const ass = assessments.filter((assess) => assess[0] === index);
 	const assessment = ass[0];
 
-	const dialog = document.querySelector("dialog");
-	const showButton = document.querySelector("td button");
-	const closeButton = document.querySelector("dialog button");
-	console.log(dialog, showButton, closeButton)
-
-	if (showButton) {
-		showButton.addEventListener("click", () => {
-			dialog.showModal();
-		});
-	}
-
-	if (closeButton) {
-		closeButton.addEventListener("click", () => {
-			dialog.close();
-		});
-	}
 	const assessmentDesc = assessment[0]
 		? `${assessment[0]} ${assessment[2]} is a ${assessment[3]} assessment due on ${assessment[4]}.`
 		: "Assessment not found.";

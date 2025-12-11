@@ -34,7 +34,7 @@ public class UserController {
         UserCreationResponseDTO responseDTO = userService.createUser(userCreationRequestDTO);
         User user = userService.getUserByEmail(userCreationRequestDTO.getEmail());
         userService.changePassword(user.getId(), responseDTO.getDummyPassword(), "Swank1!");
-        return ResponseEntity.ok("Username: c@sheffield.ac.uk Password: Swank1");
+        return ResponseEntity.ok("Username: c@sheffield.ac.uk Password: Swank1!");
     }
 
     @GetMapping("/{id}")

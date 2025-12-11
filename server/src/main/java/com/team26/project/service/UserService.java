@@ -151,7 +151,7 @@ public class UserService {
          */
         public void changePassword (Long userId, String currentPassword, String newPassword){
             User user = getUser(userId);
-            if (!user.getPassword().equals(passwordEncoder.encode(currentPassword))) {
+            if (!passwordEncoder.matches(currentPassword, user.getPassword())) {
                 throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Incorrect password");
             }
             user.setPassword(passwordEncoder.encode(newPassword));

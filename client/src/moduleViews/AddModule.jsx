@@ -1,10 +1,8 @@
-import { useState, useContext } from "react";
-import { ModuleContext } from "./contexts/ModuleContext";
+import { useState } from "react";
 import { Alert, Button, Form } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 
 const AddModule = ({client}) => {
-    const modules = useContext(ModuleContext);
 
     const [moduleCode, setModuleCode] = useState("");
     const [moduleTitle, setModuleTitle] = useState("");
@@ -26,7 +24,7 @@ const AddModule = ({client}) => {
         };
 
         client.addModule(moduleData)
-            .then((response) => {
+            .then(() => {
                 setModuleCode("");
                 setModuleTitle("");
                 setModuleLead("");

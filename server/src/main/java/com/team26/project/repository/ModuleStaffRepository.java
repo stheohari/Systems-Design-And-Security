@@ -12,4 +12,6 @@ public interface ModuleStaffRepository extends JpaRepository< ModuleStaff, Modul
     List<ModuleStaff> findById_UserId(Long userId);
 
     boolean existsByUser(User user);
+
+    List<User> getByModuleCode(String moduleCode);
 }

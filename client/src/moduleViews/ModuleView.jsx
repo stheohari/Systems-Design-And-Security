@@ -4,6 +4,14 @@ import { Button, Card, Table } from "react-bootstrap";
 import { useParams, Link } from "react-router-dom";
 
 const ModuleView = () => {
+	/**
+	 * This contains the code for the module view 
+	 * 
+	 * @param {string} code - This gets the module code. 
+	 * @param {Array} module - This gets the module by matching the module code. 
+	 * @param {string} moduleDesc - This string contains information on the module including the,
+	 * title, module lead and moderators. 
+	 */
 	const code = useParams().code;
 	// const user = useContext(UserContext)
 	const module = useContext(ModuleContext).find((mod) => mod[0] === code);

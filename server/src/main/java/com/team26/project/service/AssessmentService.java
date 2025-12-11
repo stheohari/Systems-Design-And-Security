@@ -14,8 +14,17 @@ import com.team26.project.repository.ModuleRepository;
 import com.team26.project.repository.UserRepository;
 
 /**
- * Service for managing {@link Assessment} entities.
- * Provides basic CRUD operations: create, read, update, delete.
+ * Service class responsible for managing {@link Assessment} entities.
+ * <p>
+ * This service provides core operations for:
+ * - Creating assessments with required validation
+ * - Retrieving assessments individually or by module
+ * - Updating assessment attributes, including setter and checker
+ * - Deleting existing assessments
+ * <p>
+ * This service does not implement workflow progression; that functionality is
+ * handled separately within {@link AssessmentStateService}. All operations here 
+ * relate strictly to the assessment's metadata and structural information.
  */
 @Service
 @Transactional
@@ -25,6 +34,13 @@ public class AssessmentService {
     private final ModuleRepository moduleRepository;
     private final UserRepository userRepository;
 
+    /**
+     * Constructs a new {@code AssessmentService} with the required dependencies.
+     *
+     * @param assessmentRepository repository for managing assessment persistence
+     * @param moduleRepository repository for retrieving modules
+     * @param userRepository repository for retrieving users
+     */
     public AssessmentService(AssessmentRepository assessmentRepository,
                              ModuleRepository moduleRepository,
                              UserRepository userRepository) {
@@ -34,37 +50,54 @@ public class AssessmentService {
     }
 
     /**
-     * Get all assessments in the system.
+     * Retrieves all assessments in the system.
+     *
+     * @return list of all {@link Assessment} entities
      */
     public List<Assessment> getAllAssessments() {
         return assessmentRepository.findAll();
     }
 
     /**
-     * Get all assessments for a given module code.
+     * Retrieves all assessments associated with a specific module.
+     *
+     * @param moduleCode the module code to filter assessments by
+     * @return list of assessments belonging to the module
+     * @throws IllegalArgumentException if the module does not exist
      */
     public List<Assessment> getAssessmentsByModuleCode(String moduleCode) {
         Module module = moduleRepository.findById(moduleCode)
-                .orElseThrow(() -> new IllegalArgumentException("Module not found with code: " + moduleCode));
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Module not found with code: " + moduleCode));
 
         return assessmentRepository.findByModule(module);
     }
 
     /**
-     * Get a single assessment by id.
+     * Retrieves a single assessment by its ID.
+     *
+     * @param id the assessment identifier
+     * @return the matching {@link Assessment} entity
+     * @throws IllegalArgumentException if the assessment does not exist
      */
     public Assessment getAssessmentById(Long id) {
         return assessmentRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Assessment not found with id: " + id));
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Assessment not found with id: " + id));
     }
 
     /**
-     * Create a new assessment from a DTO.
+     * Creates a new assessment using values provided via an {@link AssessmentDTO}.
+     *
+     * @param dto data transfer object containing assessment details
+     * @return the created {@link Assessment}
+     * @throws IllegalArgumentException if referenced module, setter, or checker do not exist
      */
     public Assessment createAssessment(AssessmentDTO dto) {
 
         Module module = moduleRepository.findById(dto.getModuleCode())
-                .orElseThrow(() -> new IllegalArgumentException("Module not found with code: " + dto.getModuleCode()));
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Module not found with code: " + dto.getModuleCode()));
 
         Assessment assessment = new Assessment();
         assessment.setModule(module);
@@ -76,59 +109,59 @@ public class AssessmentService {
 
         if (dto.getSetterId() != null) {
             User setter = userRepository.findById(dto.getSetterId())
-                    .orElseThrow(() -> new IllegalArgumentException("Setter not found with id: " + dto.getSetterId()));
+                    .orElseThrow(() ->
+                            new IllegalArgumentException("Setter not found with id: " + dto.getSetterId()));
             assessment.setSetter(setter);
         }
-
         if (dto.getCheckerId() != null) {
             User checker = userRepository.findById(dto.getCheckerId())
-                    .orElseThrow(() -> new IllegalArgumentException("Checker not found with id: " + dto.getCheckerId()));
+                    .orElseThrow(() ->
+                            new IllegalArgumentException("Checker not found with id: " + dto.getCheckerId()));
             assessment.setChecker(checker);
         }
-
         return assessmentRepository.save(assessment);
     }
 
     /**
-     * Update an existing assessment by id using a DTO.
+     * Updates an existing assessment with new details.
+     *
+     * @param id the ID of the assessment to update
+     * @param dto the updated values
+     * @return the updated {@link Assessment}
+     * @throws IllegalArgumentException if the assessment or referenced users/modules do not exist
      */
     public Assessment updateAssessment(Long id, AssessmentDTO dto) {
         Assessment assessment = assessmentRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Assessment not found with id: " + id));
-
-        // Update module if provided
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Assessment not found with id: " + id));
         if (dto.getModuleCode() != null) {
             Module module = moduleRepository.findById(dto.getModuleCode())
-                    .orElseThrow(() -> new IllegalArgumentException("Module not found with code: " + dto.getModuleCode()));
+                    .orElseThrow(() ->
+                            new IllegalArgumentException("Module not found with code: " + dto.getModuleCode()));
             assessment.setModule(module);
         }
-
-        // Update type if provided
         if (dto.getType() != null) {
             assessment.setType(dto.getType());
         }
-
-        // Update title if provided
         if (dto.getTitle() != null) {
             assessment.setTitle(dto.getTitle());
         }
 
-        // These are primitives in DTO, so we just overwrite
         assessment.setTeamMarked(dto.isTeamMarked());
         assessment.setAutograded(dto.isAutograded());
         assessment.setDate(dto.getDate());
 
-        // Update setter if provided
         if (dto.getSetterId() != null) {
             User setter = userRepository.findById(dto.getSetterId())
-                    .orElseThrow(() -> new IllegalArgumentException("Setter not found with id: " + dto.getSetterId()));
+                    .orElseThrow(() ->
+                            new IllegalArgumentException("Setter not found with id: " + dto.getSetterId()));
             assessment.setSetter(setter);
         }
 
-        // Update checker if provided
         if (dto.getCheckerId() != null) {
             User checker = userRepository.findById(dto.getCheckerId())
-                    .orElseThrow(() -> new IllegalArgumentException("Checker not found with id: " + dto.getCheckerId()));
+                    .orElseThrow(() ->
+                            new IllegalArgumentException("Checker not found with id: " + dto.getCheckerId()));
             assessment.setChecker(checker);
         }
 
@@ -136,16 +169,15 @@ public class AssessmentService {
     }
 
     /**
-     * Delete an assessment by id.
+     * Deletes an assessment by its ID.
+     *
+     * @param id identifier of the assessment to delete
+     * @throws IllegalArgumentException if the assessment does not exist
      */
     public void deleteAssessment(Long id) {
         Assessment assessment = assessmentRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Assessment not found with id: " + id));
-
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Assessment not found with id: " + id));
         assessmentRepository.delete(assessment);
     }
-
-    //gotta implement progress and reverse later
-
-    
 }

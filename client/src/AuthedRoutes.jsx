@@ -1,11 +1,13 @@
 import { Button } from "react-bootstrap";
 import { Route, Routes } from "react-router-dom";
 
-import NotFound from "../NotFound.jsx";
-import Home from "../Home.jsx";
+import NotFound from "./NotFound.jsx";
+import Home from "./Home.jsx";
 
-// Routes available to authenticated users
 const AuthedRoutes = ({ logout }) => {
+	/**
+	 * This code contains all the routes available to authenticated users. 
+	 */
 	return (
 		<div className="content">
 			<Button variant="flat" onClick={logout}>

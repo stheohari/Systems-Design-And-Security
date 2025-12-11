@@ -3,6 +3,13 @@ import { ModuleContext, ModuleDispatchContext } from "../contexts/ModuleContext.
 import { Form, Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 const ModuleEdit = () => {
+	/**
+	 * This contains the edit and add views for modules. 
+	 * 
+	 * @param {Array} modules - This contains all the modules. 
+	 * @param {Function} dispatch - This contains the function to update modules.
+	 * @param {Function} update - This function dispatches adding or editing a module.
+	 */
 	const modules = useContext(ModuleContext);
 	const dispatch = useContext(ModuleDispatchContext);
 	const isNew = window.location.pathname.includes("add");
@@ -45,16 +52,16 @@ const ModuleEdit = () => {
 			>
 				<h2>Add New Module</h2>
 				<label htmlFor={"moduleCode"}>Module Code:</label>
-				<input className={"ins"} type='text' id={"moduleCode"} />
+				<input className={"ins"} type='text' id={"moduleCode"} placeholder = "Enter the module code here."/>
 
 				<label htmlFor={"moduleTitle"}>Module Title:</label>
-				<input className={"ins"} type='text' id={"moduleTitle"} />
+				<input className={"ins"} type='text' id={"moduleTitle"} placeholder = "Enter the module title here."/>
 
 				<label htmlFor={"moduleLeadId"}>Module Lead ID:</label>
-				<input className={"ins"} type='text' id={"moduleLeadId"} />
+				<input className={"ins"} type='text' id={"moduleLeadId"} placeholder = "Enter the module lead ID."/>
 
 				<label htmlFor={"moderators"}>Module Moderator ID(s):</label>
-				<textarea className={"ins"} id={"moderators"} rows={5} />
+				<textarea className={"ins"} id={"moderators"} placeholder = "Enter the module moderator ID's here." rows={5} />
 
 				<Button variant={"flat"} type={"submit"} onClick={() => update()}>
 					Create Module
@@ -82,13 +89,13 @@ const ModuleEdit = () => {
 			>
 				<h2>Edit Module {code} Details</h2>
 				<label htmlFor={"moduleTitle"}>Module Title:</label>
-				<input className={"ins"} type='text' id={"moduleTitle"} defaultValue={module[1]} />
+				<input className={"ins"} type='text' id={"moduleTitle"} placeholder = "Enter the module title here." defaultValue={module[1]} />
 
 				<label htmlFor={"moduleLeadId"}>Module Lead ID:</label>
-				<input className={"ins"} type='text' id={"moduleLeadId"} defaultValue={module[2]} />
+				<input className={"ins"} type='text' id={"moduleLeadId"} placeholder = "Enter the module lead ID." defaultValue={module[2]} />
 
 				<label htmlFor={"moderators"}>Module Moderator ID(s):</label>
-				<textarea className={"ins"} id={"moderators"} defaultValue={module[3]} rows={5} />
+				<textarea className={"ins"} id={"moderators"} placeholder = "Enter the module moderator ID's here." defaultValue={module[3]} rows={5} />
 
 				<Button variant={"flat"} type={"submit"} onClick={() => update()}>
 					Save Changes

@@ -4,6 +4,10 @@ import { ModuleContext } from "./contexts/ModuleContext.jsx";
 
 // component for home view
 const Home = () => {
+	/**
+	 * This component contains the home view. The amount of modules seen should vary by role. 
+	 * @param {Array} module - contains the module context. 
+	 */
 	const modules = useContext(ModuleContext);
 
 	return (

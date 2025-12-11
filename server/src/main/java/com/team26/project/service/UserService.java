@@ -82,8 +82,8 @@ public class UserService {
             userRepository.findByEmail(signupDTO.getEmail()).ifPresent(existing -> {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email already in use");
             });
-
             userRepository.save(newUser);
+            userRoleService.promoteUser(newUser, role);
             SecurityUser securityUser = (SecurityUser) customUserDetailsService.loadUserByUsername(newUser.getEmail());
             return new UserCreationResponseDTO(tokenService.generateToken(securityUser.getAuthorities(), newUser.getEmail()), dummyPassword);
         }

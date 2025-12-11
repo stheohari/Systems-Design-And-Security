@@ -246,6 +246,17 @@ public class UserRoleService {
     public boolean isModerator(User user, String moduleCode) {
         return moduleRepository.existsByCodeAndModerator(moduleCode, user);
     }
+    @Transactional
+    public void promoteUser(User user, UserRoles role) {
+        switch(role) {
+            case EXAMS_OFFICER ->
+                assignExamsOfficer(user.getId());
+            case TEACHING_SUPPORT ->
+                assignTeachingSupport(user.getId());
+            default ->
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User not promotable to role");
+        }
+    }
 
 
 

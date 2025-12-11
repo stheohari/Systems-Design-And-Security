@@ -6,6 +6,7 @@ import com.team26.project.domain.composite_keys.ModuleStaffKey;
 import com.team26.project.enums.UserRoles;
 import com.team26.project.exceptions.UserNotFoundException;
 import com.team26.project.repository.*;
+import com.team26.project.stores.TokenRefreshStore;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
@@ -25,10 +26,11 @@ public class UserRoleService {
     private final AssessmentRepository  assessmentRepository;
     private final ExternalExaminerRepository externalExaminerRepository;
     private final ModuleStaffRepository moduleStaffRepository;
+    private final TokenRefreshStore tokenRefreshStore;
 
     public UserRoleService (UserRepository userRepository, TeachingSupportStaffRepository teachingSupportStaffRepository, ExamsOfficerStaffRepository examsOfficerStaffRepository,
-                           ModuleRepository moduleRepository, AssessmentRepository assessmentRepository, ExternalExaminerRepository externalExaminerRepository,
-                           ModuleStaffRepository moduleStaffRepository) {
+                            ModuleRepository moduleRepository, AssessmentRepository assessmentRepository, ExternalExaminerRepository externalExaminerRepository,
+                            ModuleStaffRepository moduleStaffRepository, TokenRefreshStore tokenRefreshStore) {
         this.userRepository = userRepository;
         this.teachingSupportStaffRepository = teachingSupportStaffRepository;
         this.examsOfficerStaffRepository = examsOfficerStaffRepository;
@@ -36,6 +38,7 @@ public class UserRoleService {
         this.assessmentRepository = assessmentRepository;
         this.externalExaminerRepository = externalExaminerRepository;
         this.moduleStaffRepository = moduleStaffRepository;
+        this.tokenRefreshStore = tokenRefreshStore;
     }
     @Transactional
     public void assignTeachingSupport(Long userID) {
@@ -43,8 +46,9 @@ public class UserRoleService {
         User user = getUser(userID);
 
         TeachingSupportStaff staff = new TeachingSupportStaff();
-            staff.setUser(user);
-            teachingSupportStaffRepository.save(staff);
+        staff.setUser(user);
+        teachingSupportStaffRepository.save(staff);
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
     }
     @Transactional
     public void assignExamsOfficer(Long userID) {
@@ -52,6 +56,7 @@ public class UserRoleService {
         ExamsOfficerStaff staff = new ExamsOfficerStaff();
         staff.setUser(user);
         examsOfficerStaffRepository.save(staff);
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
     }
     @Transactional
     public void assignModuleLead(Long userID, String moduleCode) {
@@ -62,6 +67,7 @@ public class UserRoleService {
         }
         module.get().setModuleLead(user);
         moduleRepository.save(module.get());
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
     }
     @Transactional
     public void assignSetter(Long userId, Long assessmentId) {
@@ -72,6 +78,8 @@ public class UserRoleService {
         }
         assessment.get().setSetter(user);
         assessmentRepository.save(assessment.get());
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
+
     }
     @Transactional
     public void assignChecker(Long userId, Long assessmentId) {
@@ -82,6 +90,7 @@ public class UserRoleService {
         }
         assessment.get().setChecker(user);
         assessmentRepository.save(assessment.get());
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
     }
     @Transactional
     public void assignExternalExaminer(Long userId, String moduleCode) {
@@ -96,6 +105,9 @@ public class UserRoleService {
         externalExaminer.setUser(user);
         externalExaminer.setModule(module.get());
         externalExaminerRepository.save(externalExaminer);
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
+
+
     }
     @Transactional
     public void assignModuleStaff(Long userId, String moduleCode) {
@@ -109,6 +121,8 @@ public class UserRoleService {
         moduleStaff.setUser(user);
         moduleStaff.setModule(module.get());
         moduleStaffRepository.save(moduleStaff);
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
+
     }
     @Transactional
     public void assignModerator(Long userId, String moduleCode) {
@@ -119,6 +133,7 @@ public class UserRoleService {
         }
         module.get().setModerator(user);
         moduleRepository.save(module.get());
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
     }
 
     //REMOVE
@@ -131,6 +146,7 @@ public class UserRoleService {
         }
 
         teachingSupportStaffRepository.deleteById(user.getId());
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
     }
 
     @Transactional
@@ -140,6 +156,8 @@ public class UserRoleService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User is not an Exams Officer");
         }
         examsOfficerStaffRepository.deleteById(user.getId());
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
+
     }
 
 
@@ -153,6 +171,8 @@ public class UserRoleService {
         }
 
         externalExaminerRepository.deleteById(new ModuleStaffKey(userId, moduleCode));
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
+
     }
 
     @Transactional
@@ -162,6 +182,7 @@ public class UserRoleService {
         if (isModuleStaff(user, moduleCode)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Module Staff assignment not found for this user and module");
         }
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
         moduleStaffRepository.deleteById(id);
     }
 
@@ -174,6 +195,7 @@ public class UserRoleService {
         //module must exist by now, there is a check in ismoderator
         Optional<Module> module = moduleRepository.findById(moduleCode);
         module.get().setModerator(null);
+        tokenRefreshStore.flagUserForRefresh(user.getEmail());
         moduleRepository.save(module.get());
     }
 

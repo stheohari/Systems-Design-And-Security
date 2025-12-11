@@ -1,14 +1,13 @@
 package com.team26.project.controllers;
 
 import com.team26.project.domain.User;
+import com.team26.project.dto.PasswordChangeRequestDTO;
 import com.team26.project.dto.UserCreationRequestDTO;
 import com.team26.project.dto.UserCreationResponseDTO;
 import com.team26.project.service.UserService;
 import com.team26.project.stores.TokenRefreshStore;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/users")
@@ -45,9 +44,9 @@ public class UserController {
     }
 
     @PutMapping("/{id}/password")
-    public ResponseEntity<Void> changePassword(@PathVariable Long id, @RequestBody Map<String, String> passwords) {
-        String currentPassword = passwords.get("currentPassword");
-        String newPassword = passwords.get("newPassword");
+    public ResponseEntity<Void> changePassword(@PathVariable Long id, @RequestBody PasswordChangeRequestDTO passwordChangeRequestDTO) {
+        String currentPassword = passwordChangeRequestDTO.getOldPassword();
+        String newPassword = passwordChangeRequestDTO.getNewPassword();
         userService.changePassword(id, currentPassword, newPassword);
         return ResponseEntity.ok().build();
     }

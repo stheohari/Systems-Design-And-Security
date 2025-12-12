@@ -60,12 +60,12 @@ const App = () => {
 		localStorage.setItem("user", JSON.stringify(data.user));
 	};
 
-	const MODULE_URL = `${BASE_URL}/api/modules`;
-	const USER_URL = `${BASE_URL}/api/users`;
-	const EXAM_URL = `${BASE_URL}/api/exams`;
-	const COURSEWORK_URL = `${BASE_URL}/api/courseworks`;
-	const TEST_URL = `${BASE_URL}/api/tests`;
-	const EXTERNAL_EXAMINER_URL = `${BASE_URL}/api/external-examiner`;
+	const MODULE_URL = `/api/modules`;
+	const USER_URL = `/api/users`;
+	const EXAM_URL = `/api/exams`;
+	const COURSEWORK_URL = `/api/courseworks`;
+	const TEST_URL = `/api/tests`;
+	const EXTERNAL_EXAMINER_URL = `/api/external-examiner`;
 
 	// axios based auth handler
 	const client = {
